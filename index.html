@@ -143,12 +143,14 @@
       background:linear-gradient(180deg,var(--gold2),var(--gold))
     }
     .env::after{
-      content:"福";position:absolute;left:0;right:0;bottom:13px;text-align:center;color:#ffd869;font-weight:900;font-size:23px
+      content:"TET";position:absolute;left:0;right:0;bottom:13px;text-align:center;color:#ffd869;font-weight:900;font-size:23px;
+      font-family:Tahoma, "Segoe UI", sans-serif; letter-spacing:1px
     }
     .env > span{
       position:absolute;left:50%;top:34px;transform:translateX(-50%);
       width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;
-      color:#7b0909;background:radial-gradient(circle at 32% 28%, #fff7b7, #f4b100 70%);border:2px solid rgba(255,255,255,.4)
+      color:#7b0909;background:radial-gradient(circle at 32% 28%, #fff7b7, #f4b100 70%);border:2px solid rgba(255,255,255,.4);
+      font-family:Tahoma, "Segoe UI", sans-serif; letter-spacing:.3px
     }
     .env:hover{transform:var(--t) translateY(-4px)}
     .env.used{opacity:.15;pointer-events:none;filter:grayscale(.2)}
@@ -194,40 +196,121 @@
       pointer-events:none;
     }
     .env{
+      --env-red1:#e3243d;
+      --env-red2:#c1112b;
+      --env-red3:#aa0d22;
+      --env-gold1:#ffe18a;
+      --env-gold2:#f3b000;
+      --env-word:#ffdc72;
       width:94px;height:142px;border-radius:12px;
       border:1px solid rgba(120,26,18,.16);
       background:
-        linear-gradient(115deg, rgba(255,255,255,.16) 8%, rgba(255,255,255,0) 34%),
-        radial-gradient(circle at 50% -10%, rgba(255,215,120,.18), transparent 42%),
-        linear-gradient(180deg,#e3243d,#c1112b 58%, #aa0d22);
+        linear-gradient(115deg, rgba(255,255,255,.24) 8%, rgba(255,255,255,.05) 18%, rgba(255,255,255,0) 38%),
+        radial-gradient(circle at 50% -6%, rgba(255,232,153,.22), transparent 48%),
+        radial-gradient(circle at 16% 76%, rgba(255,226,145,.12) 0 14px, transparent 15px),
+        radial-gradient(circle at 84% 76%, rgba(255,226,145,.12) 0 14px, transparent 15px),
+        radial-gradient(circle at 50% 63%, rgba(255,214,122,.08), transparent 42%),
+        radial-gradient(circle at 50% 78%, rgba(95,14,14,.08), rgba(95,14,14,0) 60%),
+        linear-gradient(180deg,var(--env-red1) 0%, var(--env-red2) 56%, var(--env-red3) 100%);
+      background-size:180% 160%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      background-position:0% 0%, 50% 0%, 0% 0%, 100% 0%, 50% 0%, 50% 50%, 0% 0%;
       box-shadow:
-        0 14px 22px rgba(88,22,9,.20),
-        inset 0 1px 0 rgba(255,255,255,.18);
-      transition:transform .22s ease, opacity .22s ease, filter .22s ease;
-      animation:fanDealXL .46s cubic-bezier(.2,.85,.2,1) both;
-      animation-delay:var(--d,0ms);
+        0 14px 22px rgba(88,22,9,.18),
+        0 5px 10px rgba(88,22,9,.08),
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 -10px 18px rgba(68,10,10,.08),
+        inset 0 0 0 1px rgba(255,236,177,.06);
+      transition:transform .22s ease, margin-left .22s ease, margin-top .22s ease, opacity .22s ease, filter .22s ease, box-shadow .22s ease;
+      rotate:0deg;
+      will-change:transform, margin-top, margin-left, box-shadow;
+      animation-name:fanDealXL, envIdleBob, envIdleGlow, envDriftTilt;
+      animation-duration:.46s, var(--idleDur,3200ms), var(--glowDur,2600ms), var(--tiltDur,3600ms);
+      animation-timing-function:cubic-bezier(.2,.85,.2,1), ease-in-out, ease-in-out, ease-in-out;
+      animation-delay:var(--d,0ms), var(--idleDelay,700ms), var(--idleDelay,700ms), var(--tiltDelay,760ms);
+      animation-iteration-count:1, infinite, infinite, infinite;
+      animation-fill-mode:both, both, both, both;
       overflow:hidden;
     }
+    .env.theme-phuc{ --env-red1:#e52b44; --env-red2:#c8142f; --env-red3:#a30d22; --env-gold1:#ffe79b; --env-gold2:#f6b700; --env-word:#ffe083; }
+    .env.theme-loc { --env-red1:#f03a3a; --env-red2:#cb2323; --env-red3:#a91616; --env-gold1:#ffe8a6; --env-gold2:#efb000; --env-word:#ffd36a; }
+    .env.theme-tai { --env-red1:#e03163; --env-red2:#be1f4f; --env-red3:#97163f; --env-gold1:#ffe2a3; --env-gold2:#eca500; --env-word:#ffd77b; }
+    .env.theme-xuan{ --env-red1:#de2f34; --env-red2:#b91a22; --env-red3:#931118; --env-gold1:#fff0aa; --env-gold2:#f4bc12; --env-word:#ffe78f; }
+    .env.theme-an  { --env-red1:#d92c4b; --env-red2:#b71939; --env-red3:#93112e; --env-gold1:#ffe69f; --env-gold2:#f0ad06; --env-word:#ffd972; }
+    .env.theme-may { --env-red1:#ee3a44; --env-red2:#ca202b; --env-red3:#a2121f; --env-gold1:#ffeba9; --env-gold2:#f4b50d; --env-word:#ffe08d; }
     .env::before{
-      left:10px;right:10px;top:10px;height:28px;
+      left:7px;right:7px;top:7px;height:42px;
+      border-radius:10px 10px 18px 18px;
+      clip-path:polygon(0 0, 100% 0, 50% 100%);
       background:
-        linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 35%),
-        linear-gradient(180deg,var(--gold2),var(--gold));
-      box-shadow:inset 0 -3px 6px rgba(0,0,0,.12);
+        linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 42%),
+        linear-gradient(90deg, rgba(255,226,146,.12), rgba(255,226,146,0) 24%, rgba(255,226,146,0) 76%, rgba(255,226,146,.10)),
+        linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.2)),
+        linear-gradient(180deg,var(--env-red1),var(--env-red2));
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16),
+        inset 0 -1px 0 rgba(255,214,122,.2),
+        0 1px 0 rgba(95,18,10,.1);
+      z-index:1;
     }
     .env::after{
-      bottom:16px;
-      font-size:30px;
-      letter-spacing:1px;
-      text-shadow:0 2px 0 rgba(115,10,10,.28);
+      content:attr(data-word);
+      left:50%;
+      right:auto;
+      bottom:13px;
+      transform:translateX(-50%);
+      min-width:58px;
+      padding:4px 10px 5px;
+      border-radius:999px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 42%),
+        linear-gradient(180deg,var(--env-gold1),var(--env-gold2));
+      border:1px solid rgba(129,63,8,.18);
+      box-shadow:
+        0 6px 10px rgba(72,20,7,.14),
+        inset 0 -2px 4px rgba(120,52,6,.12);
+      font-size:15px;
+      line-height:1;
+      font-weight:900;
+      color:#8a1a14;
+      font-family:Tahoma, "Segoe UI", sans-serif;
+      letter-spacing:.7px;
+      text-transform:uppercase;
+      text-align:center;
+      text-shadow:0 1px 0 rgba(255,250,226,.35);
+      z-index:2;
+      transition:transform .22s ease, box-shadow .22s ease;
     }
     .env > span{
-      top:44px;
-      width:34px;height:34px;
-      font-size:12px;
-      border:2px solid rgba(255,255,255,.5);
-      box-shadow:0 0 0 1px rgba(126,44,10,.12), 0 0 16px rgba(255,214,94,.25);
+      top:37px;
+      width:38px;height:38px;
+      font-size:10px;
+      font-weight:900;
+      letter-spacing:.2px;
+      font-family:Tahoma, "Segoe UI", sans-serif;
+      color:#7d140d;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 34%),
+        radial-gradient(circle at 34% 28%, #fff8c7, #f5bf1f 62%, #d98d00);
+      border:2px solid rgba(255,247,207,.7);
+      box-shadow:
+        0 0 0 1px rgba(126,44,10,.16),
+        0 6px 12px rgba(90,31,8,.16),
+        inset 0 -2px 4px rgba(130,59,9,.15);
+      text-shadow:0 1px 0 rgba(255,255,255,.35);
+      z-index:3;
       animation:sealPulseXL 1.8s ease-in-out infinite;
+      transition:transform .22s ease, box-shadow .22s ease, filter .22s ease;
+    }
+    .env > span::before{
+      content:"\2726";
+      position:absolute;
+      top:-14px;
+      left:50%;
+      transform:translateX(-50%);
+      color:#ffe7a1;
+      font-size:10px;
+      text-shadow:0 0 6px rgba(255,231,161,.35);
+      opacity:.92;
     }
     .env > span::after{
       content:"";
@@ -239,14 +322,46 @@
       animation:haloXL 1.8s ease-out infinite;
     }
     .env:hover{
-      transform:var(--t) translateY(-8px) scale(1.03);
-      filter:drop-shadow(0 12px 18px rgba(95,26,10,.22));
+      animation-play-state:paused;
+      z-index:9999 !important;
+      margin-left:var(--popX, 0px) !important;
+      margin-top:var(--popY, -18px) !important;
+      transform:var(--t) scale(var(--hoverScale, 1.07)) !important;
+      filter:drop-shadow(0 16px 26px rgba(95,26,10,.28)) saturate(1.06);
+      box-shadow:
+        0 18px 30px rgba(88,22,9,.22),
+        0 8px 14px rgba(88,22,9,.12),
+        0 0 0 1px rgba(255,236,177,.14),
+        inset 0 1px 0 rgba(255,255,255,.22),
+        inset 0 -10px 18px rgba(68,10,10,.08),
+        inset 0 0 0 1px rgba(255,236,177,.07);
+    }
+    .fanWrap:has(.env:hover) .env:not(:hover):not(.used),
+    .fanWrapFullscreen:has(.env:hover) .env:not(:hover):not(.used){
+      opacity:.52;
+      filter:saturate(.86) blur(.25px);
+    }
+    .env:hover::after{
+      transform:translateX(-50%) translateY(-2px);
+      box-shadow:
+        0 8px 14px rgba(72,20,7,.16),
+        inset 0 -2px 4px rgba(120,52,6,.12);
+    }
+    .env:hover > span{
+      transform:translateX(-50%) translateY(-2px) scale(1.06);
+      box-shadow:
+        0 0 0 1px rgba(126,44,10,.18),
+        0 8px 14px rgba(90,31,8,.20),
+        inset 0 -2px 4px rgba(130,59,9,.15);
     }
     .env:focus-visible{
       outline:none;
       box-shadow:0 0 0 4px rgba(246,183,0,.25), 0 14px 22px rgba(88,22,9,.2), inset 0 1px 0 rgba(255,255,255,.18);
     }
+    .env.used{animation:none!important}
     .env.opening{
+      margin-left:0;
+      margin-top:0;
       animation:openEnvXL .48s ease forwards;
     }
     @keyframes fanDealXL{
@@ -259,6 +374,42 @@
       38%{transform:var(--t) translateY(-14px) scale(1.08)}
       70%{transform:var(--t) translateY(-24px) scale(1.12)}
       100%{transform:var(--t) translateY(-44px) scale(1.14);opacity:0}
+    }
+    @keyframes envIdleBob{
+      0%,100%{margin-top:0;margin-left:0}
+      25%{margin-top:calc(var(--bob,4px) * -1);margin-left:var(--sway,2px)}
+      50%{margin-top:0;margin-left:calc(var(--sway,2px) * -1)}
+      75%{margin-top:var(--bob,4px);margin-left:0}
+    }
+    @keyframes envIdleGlow{
+      0%,100%{
+        box-shadow:
+          0 14px 22px rgba(88,22,9,.18),
+          0 5px 10px rgba(88,22,9,.08),
+          inset 0 1px 0 rgba(255,255,255,.18),
+          inset 0 -10px 18px rgba(68,10,10,.08),
+          inset 0 0 0 1px rgba(255,236,177,.06);
+        background-position:0% 0%, 50% 0%, 0% 0%, 100% 0%, 50% 0%, 50% 50%, 0% 0%;
+      }
+      45%{
+        box-shadow:
+          0 16px 24px rgba(88,22,9,.22),
+          0 6px 12px rgba(88,22,9,.10),
+          0 0 0 1px rgba(255,231,163,.12),
+          inset 0 1px 0 rgba(255,255,255,.2),
+          inset 0 -10px 18px rgba(68,10,10,.09),
+          inset 0 0 0 1px rgba(255,236,177,.08);
+      }
+      50%{
+        background-position:100% 0%, 50% 0%, 0% 0%, 100% 0%, 50% 0%, 50% 50%, 0% 0%;
+      }
+    }
+    @keyframes envDriftTilt{
+      0%,100%{rotate:0deg}
+      18%{rotate:var(--tilt,1.2deg)}
+      38%{rotate:calc(var(--tilt,1.2deg) * -0.62)}
+      58%{rotate:calc(var(--tilt,1.2deg) * 0.85)}
+      78%{rotate:calc(var(--tilt,1.2deg) * -0.28)}
     }
     @keyframes sealPulseXL{
       0%,100%{transform:translateX(-50%) scale(1)}
@@ -387,16 +538,18 @@
       border-radius:16px;
     }
     .fanStageFullscreen .env::before{
-      left:14px;right:14px;top:14px;height:40px;border-radius:12px;
+      left:12px;right:12px;top:12px;height:70px;border-radius:14px 14px 24px 24px;
     }
     .fanStageFullscreen .env::after{
       bottom:22px;
-      font-size:46px;
+      min-width:98px;
+      padding:7px 16px 8px;
+      font-size:23px;
     }
     .fanStageFullscreen .env > span{
-      top:68px;
-      width:50px;height:50px;
-      font-size:15px;
+      top:61px;
+      width:52px;height:52px;
+      font-size:12px;
     }
     .fanStageFullscreen .fanWrap::before{
       width:min(92%,980px);
@@ -512,13 +665,17 @@
       .fanStage{min-height:350px}
       .fanWrap{height:320px}
       .env{width:76px;height:116px}
+      .env::before{left:6px;right:6px;top:6px;height:34px;border-radius:9px 9px 15px 15px}
+      .env::after{bottom:11px;min-width:45px;padding:3px 8px 4px;font-size:12px}
+      .env > span{top:31px;width:30px;height:30px;font-size:8px}
+      .env > span::before{top:-11px;font-size:8px}
       .fanFullscreen{padding:0}
       .fanFullscreenShell{height:100%;padding:0;gap:0}
       .fanWrapFullscreen{min-height:100%}
       .fanStageFullscreen .env{width:108px;height:164px;border-radius:14px}
-      .fanStageFullscreen .env::before{left:10px;right:10px;top:10px;height:29px;border-radius:9px}
-      .fanStageFullscreen .env::after{font-size:34px;bottom:16px}
-      .fanStageFullscreen .env > span{top:48px;width:36px;height:36px;font-size:12px}
+      .fanStageFullscreen .env::before{left:9px;right:9px;top:9px;height:48px;border-radius:12px 12px 18px 18px}
+      .fanStageFullscreen .env::after{bottom:15px;min-width:72px;padding:5px 12px 6px;font-size:18px}
+      .fanStageFullscreen .env > span{top:44px;width:38px;height:38px;font-size:9px}
       .fanStageFullscreen .fanWrap::before{width:min(95%,620px);height:180px;bottom:50px}
     }
     @media (prefers-reduced-motion: reduce){
@@ -639,10 +796,14 @@
                     <b>4) Danh sách phần thưởng</b>
                     <button id="btnAddReward" class="btn soft">➕ Thêm</button>
                   </div>
+                  <div class="btnRow">
+                    <button id="btnImportRewardExcel" class="btn soft sm">Nhập Excel (CSV)</button>
+                    <button id="btnDownloadRewardCsvTemplate" class="btn soft sm">T&#x1EA3;i m&#x1EAB;u Excel (CSV)</button>
+                  </div>
                   <div class="rewardHead">
                     <span>Tên phần thưởng</span>
                     <span>Giá trị / mô tả</span>
-                    <span>Xác suất %</span>
+                    <span>Số lần xuất hiện</span>
                     <span></span>
                   </div>
                   <div id="rewardRows"></div>
@@ -658,17 +819,18 @@
                     <label class="field">Giá trị / mô tả
                       <input id="cfgSpecialValue" type="text">
                     </label>
-                    <label class="field">Xác suất %
-                      <input id="cfgSpecialProb" type="number" min="0" step="0.1">
+                    <label class="field">Số lần xuất hiện
+                      <input id="cfgSpecialProb" type="number" min="0" step="1">
                     </label>
                   </div>
 
                   <div class="probWrap">
                     <div class="rowBetween">
-                      <b>Tổng xác suất</b>
-                      <span id="probBadge" class="badge warn">0% / 100%</span>
+                      <b>Tổng lượt xuất hiện</b>
+                      <span id="probBadge" class="badge warn">Tổng lượt: 0</span>
                     </div>
                     <div class="bar"><div id="probBar"></div></div>
+                    <div class="note">Nhập số lần xuất hiện (trọng số). Không cần đúng 100; số lớn hơn sẽ dễ ra hơn.</div>
                   </div>
                 </div>
 
@@ -704,6 +866,9 @@
 
                 <div class="btnRow">
                   <button id="btnSaveConfig" class="btn green">💾 Lưu cấu hình</button>
+                  <button id="btnExportConfigJson" class="btn soft">Xuất cấu hình JSON</button>
+                  <button id="btnImportConfigJson" class="btn soft">Nh&#x1EAD;p c&#x1EA5;u h&#xEC;nh JSON</button>
+                  <button id="btnCopyConfigJson" class="btn soft">Sao ch&#xE9;p c&#x1EA5;u h&#xEC;nh</button>
                   <button id="btnResetAll" class="btn danger">♻️ Reset toàn bộ trò chơi</button>
                   <button id="btnExportCsvTop" class="btn gold">📄 Xuất kết quả lớp</button>
                 </div>
@@ -793,7 +958,8 @@
       </div>
     </div>
   </div>
-
+  <input id="configJsonFile" type="file" accept=".json,application/json" class="hidden">
+  <input id="rewardExcelFile" type="file" accept=".csv,.txt,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
   <div id="fx" class="fx"></div>
   <div id="toasts" class="toasts"></div>
 
@@ -834,6 +1000,93 @@
           seen.add(k); out.push(name);
         });
         return out;
+      }
+
+      const stripMarks = (s) => String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+
+      function detectDelimitedSeparator(text) {
+        const lines = String(text || "").replace(/^\uFEFF/, "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 5);
+        if (!lines.length) return ",";
+        const cands = [",", ";", "\t"];
+        let best = { sep: ",", score: -1 };
+        for (const sep of cands) {
+          let score = 0;
+          for (const line of lines) score += (line.split(sep).length - 1);
+          if (score > best.score) best = { sep, score };
+        }
+        return best.score > 0 ? best.sep : ",";
+      }
+
+      function parseDelimitedTable(text, sep) {
+        const src = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        const rows = [];
+        let row = [], cell = "", inQ = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          if (inQ) {
+            if (ch === '"') {
+              if (src[i + 1] === '"') { cell += '"'; i++; }
+              else inQ = false;
+            } else {
+              cell += ch;
+            }
+            continue;
+          }
+          if (ch === '"') { inQ = true; continue; }
+          if (ch === sep) { row.push(cell); cell = ""; continue; }
+          if (ch === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; continue; }
+          cell += ch;
+        }
+        row.push(cell);
+        if (row.some((x) => String(x).trim() !== "")) rows.push(row);
+        return rows.map((r) => r.map((x) => String(x || "").trim()));
+      }
+
+      function rewardImportHeaderIndexes(row) {
+        const idx = { name: -1, value: -1, p: -1 };
+        (row || []).forEach((raw, i) => {
+          const h = stripMarks(raw).replace(/\s+/g, " ").trim();
+          if (!h) return;
+          if (idx.name < 0 && (/(^| )(ten|phan thuong|thuong|qua|giai)( |$)/.test(h))) idx.name = i;
+          if (idx.value < 0 && (/(gia tri|mo ta|noi dung|value|amount)/.test(h))) idx.value = i;
+          if (idx.p < 0 && (/(so lan|xuat hien|trong so|ty le|weight|prob|p\b)/.test(h))) idx.p = i;
+        });
+        return idx;
+      }
+
+      function parseRewardsFromExcelText(text) {
+        const sep = detectDelimitedSeparator(text);
+        const rows = parseDelimitedTable(text, sep).filter((r) => r.some((c) => c.trim() !== ""));
+        if (!rows.length) return { ok: false, msg: "File trống.", rewards: [] };
+        let start = 0;
+        let cols = rewardImportHeaderIndexes(rows[0]);
+        const hasHeader = cols.name >= 0 || cols.value >= 0 || cols.p >= 0;
+        if (hasHeader) {
+          start = 1;
+        } else {
+          cols = { name: 0, value: 1, p: 2 };
+        }
+        if (cols.name < 0) cols.name = 0;
+        if (cols.value < 0) cols.value = 1;
+        if (cols.p < 0) cols.p = 2;
+
+        const rewards = [];
+        for (let i = start; i < rows.length; i++) {
+          const row = rows[i];
+          const name = String(row[cols.name] || "").trim().replace(/\s+/g, " ");
+          const value = String(row[cols.value] || "").trim();
+          const pRaw = String(row[cols.p] || "").replace(/[^\d.-]/g, "");
+          const p = pRaw ? clampI(pRaw, 0, 9999, 0) : 1;
+          if (!name && !value && !pRaw) continue;
+          if (!name) continue;
+          rewards.push({ id: uid("rw"), name, value, p });
+          if (rewards.length >= 500) break;
+        }
+        if (!rewards.length) return { ok: false, msg: "Không đọc được dòng phần thưởng hợp lệ.", rewards: [] };
+        return { ok: true, rewards };
       }
 
       function defaultCfg() {
@@ -877,7 +1130,7 @@
             id: typeof r.id === "string" && r.id ? r.id : uid(`rw${i}`),
             name: typeof r.name === "string" ? r.name : "",
             value: typeof r.value === "string" ? r.value : "",
-            p: clampN(r.p, 0, 100, 0)
+            p: clampI(r.p, 0, 9999, 0)
           }));
         }
         d.special = {
@@ -885,7 +1138,7 @@
           id: "special_prize",
           name: String(s.special && s.special.name || d.special.name),
           value: String(s.special && s.special.value || d.special.value),
-          p: clampN(s.special && s.special.p, 0, 100, d.special.p)
+          p: clampI(s.special && s.special.p, 0, 9999, d.special.p)
         };
         d.fx = {
           // Mặc định bật nhạc nếu config cũ không có field này.
@@ -997,12 +1250,12 @@
         "fanFullscreen","fanFullscreenSub","fanFullscreenWrap","fanFullscreenHint","btnFanFullscreenRefresh","btnCloseFanFullscreen",
         "adminBadge","adminLocked","btnOpenAdminFromPanel","adminContent",
         "cfgStudents","cfgTurns","cfgAdminPass","envelopeCountNow","cfgEnvelopeManual","cfgRoster",
-        "rewardRows","btnAddReward","cfgSpecialEnabled","specialBox","cfgSpecialName","cfgSpecialValue","cfgSpecialProb",
+        "rewardRows","btnAddReward","btnImportRewardExcel","btnDownloadRewardCsvTemplate","cfgSpecialEnabled","specialBox","cfgSpecialName","cfgSpecialValue","cfgSpecialProb",
         "probBadge","probBar","presetBox","presetSelect","btnPresetAdd","presetCount","presetList","btnPresetClear",
-        "cfgMusic","cfgFireworks","btnSaveConfig","btnResetAll","btnExportCsvTop","btnExportCsvTable",
+        "cfgMusic","cfgFireworks","btnSaveConfig","btnExportConfigJson","btnImportConfigJson","btnCopyConfigJson","btnResetAll","btnExportCsvTop","btnExportCsvTable",
         "classStats","playedBadge","playedList","unplayedBadge","unplayedList","unplayedNote","classTable",
         "modal","modalTitle","modalBody","modalOk","modalCloseX","passModal","passInput","passError","passCloseX","passCancel","passOk",
-        "fx","toasts"
+        "configJsonFile","rewardExcelFile","fx","toasts"
       ];
       IDS.forEach((id) => el[id] = $(id));
 
@@ -1036,14 +1289,14 @@
         if (state.cfg.special.enabled) t += num(state.cfg.special.p);
         return Number(t.toFixed(4));
       }
-      function probOk() { return Math.abs(probTotal() - 100) < 0.0001; }
+      function probOk() { return probTotal() > 0; }
       function cfgCheck() {
         if (state.cfg.students < 1) return { ok: false, msg: "Số học sinh phải >= 1." };
         if (state.cfg.turns < 1) return { ok: false, msg: "Số lượt mở mỗi học sinh phải >= 1." };
         if (state.cfg.envelopeMode === "manual" && state.cfg.envelopeManual < 1) return { ok: false, msg: "Số bao nhập tay phải >= 1." };
         if (!state.cfg.rewards.length) return { ok: false, msg: "Cần ít nhất 1 phần thưởng." };
-        if (!probOk()) return { ok: false, msg: `Tổng xác suất hiện tại là ${probTxt(probTotal())}% (cần đúng 100%).` };
-        if (!activeRewards(false).length) return { ok: false, msg: "Không có phần thưởng nào có xác suất > 0." };
+        if (!probOk()) return { ok: false, msg: "Tổng số lần xuất hiện phải lớn hơn 0." };
+        if (!activeRewards(false).length) return { ok: false, msg: "Không có phần thưởng nào có số lần xuất hiện > 0." };
         return { ok: true, msg: "" };
       }
 
@@ -1176,7 +1429,7 @@
           <div class="rewardRow" data-id="${esc(r.id)}">
             <input data-k="name" type="text" value="${esc(r.name||"")}" placeholder="Tên phần thưởng ${i+1}">
             <input data-k="value" type="text" value="${esc(r.value||"")}" placeholder="Giá trị / mô tả">
-            <input data-k="p" type="number" min="0" step="0.1" value="${esc(String(num(r.p)))}" placeholder="%">
+            <input data-k="p" type="number" min="0" step="1" value="${esc(String(num(r.p)))}" placeholder="Số lần">
             <button class="btn danger" data-act="delReward">Xóa</button>
           </div>
         `).join("");
@@ -1186,10 +1439,60 @@
 
       function renderRewardProbabilityUi() {
         const t = probTotal(), ok = probOk();
-        el.probBadge.textContent = `${probTxt(t)}% / 100%`;
-        el.probBadge.className = `badge ${ok ? "ok" : (t > 100 ? "danger" : "warn")}`;
-        el.probBar.style.width = `${Math.max(0, Math.min(100, t))}%`;
+        el.probBadge.textContent = `Tổng lượt: ${Math.round(t)}`;
+        el.probBadge.className = `badge ${ok ? "ok" : "warn"}`;
+        el.probBar.style.width = ok ? "100%" : "0%";
         el.probBar.classList.toggle("ok", ok);
+      }
+
+      function downloadRewardCsvTemplateAction() {
+        const now = new Date();
+        const rows = [
+          ["Tên phần thưởng", "Giá trị / mô tả", "Số lần xuất hiện"],
+          ["Lì xì may mắn", "20.000đ", "10"],
+          ["Lì xì đầu năm", "50.000đ", "5"],
+          ["Quà học tập", "Bút + sổ", "3"],
+          ["Sticker / kẹo", "Quà nhỏ", "8"]
+        ];
+        const csv = rows.map((r) => r.map((cell) => {
+          const t = String(cell ?? "");
+          return /[\";,\r\n]/.test(t) ? `\"${t.replace(/\"/g, '\"\"')}\"` : t;
+        }).join(";")).join("\r\n");
+        const blob = new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `mau-danh-sach-phan-thuong_${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast("Đã tải mẫu Excel (CSV) cho phần thưởng.", "ok");
+      }
+
+      async function importRewardExcelAction() {
+        const file = el.rewardExcelFile && el.rewardExcelFile.files && el.rewardExcelFile.files[0];
+        if (!file) return;
+        try {
+          const name = String(file.name || "");
+          if (/\.(xlsx|xls)$/i.test(name)) {
+            showToast("Hi\u1ec7n h\u1ed7 tr\u1ee3 Excel d\u1ea1ng CSV. H\u00e3y l\u01b0u file Excel th\u00e0nh CSV r\u1ed3i nh\u1eadp.", "warn");
+            return;
+          }
+          const text = await file.text();
+          const parsed = parseRewardsFromExcelText(text);
+          if (!parsed.ok) {
+            showToast(parsed.msg || "Kh\u00f4ng \u0111\u1ecdc \u0111\u01b0\u1ee3c danh s\u00e1ch ph\u1ea7n th\u01b0\u1edfng.", "err");
+            return;
+          }
+          if (!confirm(`Nh\u1eadp ${parsed.rewards.length} ph\u1ea7n th\u01b0\u1edfng t\u1eeb file?\nDanh s\u00e1ch ph\u1ea7n th\u01b0\u1edfng hi\u1ec7n t\u1ea1i s\u1ebd \u0111\u01b0\u1ee3c thay th\u1ebf.`)) return;
+          state.cfg.rewards = parsed.rewards;
+          state.cfg.presetQueue = [];
+          saveJson(LS.cfg, state.cfg);
+          renderAll();
+          showToast(`\u0110\u00e3 nh\u1eadp ${parsed.rewards.length} ph\u1ea7n th\u01b0\u1edfng t\u1eeb Excel/CSV.`, "ok");
+        } catch (_) {
+          showToast("Kh\u00f4ng \u0111\u1ecdc \u0111\u01b0\u1ee3c file Excel/CSV.", "err");
+        } finally {
+          if (el.rewardExcelFile) el.rewardExcelFile.value = "";
+        }
       }
 
       function renderPreset() {
@@ -1249,7 +1552,7 @@
       function renderFan() {
         const ok = cfgCheck().ok;
         const r = curRecord();
-        if (!ok) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Giáo viên cần lưu cấu hình hợp lệ (tổng xác suất = 100%)"; return; }
+        if (!ok) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Giáo viên cần cấu hình phần thưởng hợp lệ trước khi chơi"; return; }
         if (!r) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Nhập tên học sinh để bắt đầu"; return; }
         const rem = Math.max(0, state.cfg.turns - r.opened);
         if (rem <= 0) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Em đã hết lượt lì xì 🎉"; return; }
@@ -1267,7 +1570,7 @@
           const delay = Math.min(420, Math.round(Math.abs(i - mid) * 16));
           const tr = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
           const used = state.ui.openedEnv.has(i);
-          html.push(`<button class="env ${used ? "used" : ""}" data-i="${i}" style="--t:${tr};--d:${delay}ms;transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>Tết</span></button>`);
+          html.push(`<button class="env ${used ? "used" : ""}" data-i="${i}" style="--t:${tr};--d:${delay}ms;transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>TET</span></button>`);
         }
         el.fanWrap.innerHTML = html.join("");
         el.fanHint.textContent = `Chọn 1 bao lì xì để mở (còn ${rem} lượt)`;
@@ -1289,7 +1592,7 @@
 
         el.unplayedBadge.textContent = `${st.unplayedCount} em`;
         el.unplayedList.innerHTML = st.unplayedNames.length
-          ? st.unplayedNames.map((n)=>`<span class="chip">⏳ ${esc(n)}</span>`).join("")
+          ? st.unplayedNames.map((n)=>`<span class="chip">&#x23F3; ${esc(n)}</span>`).join("")
           : `<div class="empty" style="width:100%">${st.rosterBased ? "Không còn học sinh nào chưa chơi" : "Chưa có danh sách lớp để hiển thị tên cụ thể"}</div>`;
         el.unplayedNote.textContent = st.rosterBased
           ? "Danh sách chưa chơi được tính theo danh sách lớp đã nhập."
@@ -1348,13 +1651,20 @@
         el.cfgRoster.addEventListener("input", () => { state.cfg.rosterText = el.cfgRoster.value; renderClassPanel(); });
 
         el.btnAddReward.addEventListener("click", () => { state.cfg.rewards.push({ id: uid("rw"), name: "Phần thưởng mới", value: "", p: 0 }); renderAll(); });
+        el.btnImportRewardExcel.addEventListener("click", () => {
+          if (!el.rewardExcelFile) return;
+          el.rewardExcelFile.value = "";
+          el.rewardExcelFile.click();
+        });
+        el.btnDownloadRewardCsvTemplate.addEventListener("click", downloadRewardCsvTemplateAction);
+        el.rewardExcelFile.addEventListener("change", () => { importRewardExcelAction(); });
         el.rewardRows.addEventListener("input", (e) => {
           const row = e.target.closest(".rewardRow"); if (!row) return;
           const r = state.cfg.rewards.find((x) => x.id === row.dataset.id); if (!r) return;
           const k = e.target.dataset.k;
           if (k === "name") r.name = e.target.value;
           if (k === "value") r.value = e.target.value;
-          if (k === "p") r.p = clampN(e.target.value, 0, 100, r.p);
+          if (k === "p") r.p = clampI(e.target.value, 0, 9999, r.p);
           // Không render lại toàn bộ reward rows khi đang gõ, tránh mất focus/caret.
           if (k === "name" || k === "value") {
             renderPreset();
@@ -1375,7 +1685,7 @@
         el.cfgSpecialEnabled.addEventListener("change", () => { state.cfg.special.enabled = el.cfgSpecialEnabled.checked; renderAll(); });
         el.cfgSpecialName.addEventListener("input", () => { state.cfg.special.name = el.cfgSpecialName.value; renderRewards(); renderPreset(); renderCfgForm(); });
         el.cfgSpecialValue.addEventListener("input", () => { state.cfg.special.value = el.cfgSpecialValue.value; renderRewards(); renderPreset(); });
-        el.cfgSpecialProb.addEventListener("input", () => { state.cfg.special.p = clampN(el.cfgSpecialProb.value, 0, 100, state.cfg.special.p); renderRewards(); renderCfgForm(); });
+        el.cfgSpecialProb.addEventListener("input", () => { state.cfg.special.p = clampI(el.cfgSpecialProb.value, 0, 9999, state.cfg.special.p); renderRewards(); renderCfgForm(); });
 
         $$('input[name="rewardMode"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { state.cfg.rewardMode = r.value; renderPreset(); } }));
         el.btnPresetAdd.addEventListener("click", () => {
@@ -1397,6 +1707,14 @@
         el.cfgFireworks.addEventListener("change", () => { state.cfg.fx.fireworks = el.cfgFireworks.checked; });
 
         el.btnSaveConfig.addEventListener("click", saveConfigAction);
+        el.btnExportConfigJson.addEventListener("click", exportConfigJsonAction);
+        el.btnImportConfigJson.addEventListener("click", () => {
+          if (!el.configJsonFile) return;
+          el.configJsonFile.value = "";
+          el.configJsonFile.click();
+        });
+        el.configJsonFile.addEventListener("change", () => { importConfigJsonAction(); });
+        el.btnCopyConfigJson.addEventListener("click", () => { copyConfigJsonAction(); });
         el.btnResetAll.addEventListener("click", resetAllAction);
         el.btnExportCsvTop.addEventListener("click", exportCsvAction);
         el.btnExportCsvTable.addEventListener("click", exportCsvAction);
@@ -1573,6 +1891,112 @@
         showToast("Đã reset toàn bộ trò chơi.", "ok");
       }
 
+      function exportConfigJsonAction() {
+        const now = new Date();
+        const payload = {
+          type: "xoe-li-xi-config",
+          version: 1,
+          exportedAt: now.toISOString(),
+          config: mergeCfg(clone(state.cfg))
+        };
+        const blob = new Blob(["\uFEFF" + JSON.stringify(payload, null, 2)], { type:"application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `xoe-li-xi-cau-hinh_${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}_${pad2(now.getHours())}-${pad2(now.getMinutes())}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast("Đã xuất file JSON cấu hình.", "ok");
+      }
+
+      function buildConfigExportPayload(now = new Date()) {
+        return {
+          type: "xoe-li-xi-config",
+          version: 1,
+          exportedAt: now.toISOString(),
+          config: mergeCfg(clone(state.cfg))
+        };
+      }
+
+      function exportConfigJsonAction() {
+        const now = new Date();
+        const payload = buildConfigExportPayload(now);
+        const blob = new Blob(["\uFEFF" + JSON.stringify(payload, null, 2)], { type:"application/json;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `xoe-li-xi-cau-hinh_${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}_${pad2(now.getHours())}-${pad2(now.getMinutes())}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast("\u0110\u00e3 xu\u1ea5t file JSON c\u1ea5u h\u00ecnh.", "ok");
+      }
+
+      function fallbackCopyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          ta.style.top = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          const ok = !!document.execCommand && document.execCommand("copy");
+          ta.remove();
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function copyConfigJsonAction() {
+        const payload = buildConfigExportPayload(new Date());
+        const text = JSON.stringify(payload, null, 2);
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else if (!fallbackCopyText(text)) {
+            throw new Error("copy_failed");
+          }
+          showToast("\u0110\u00e3 sao ch\u00e9p c\u1ea5u h\u00ecnh JSON.", "ok");
+        } catch (_) {
+          showToast("Kh\u00f4ng sao ch\u00e9p \u0111\u01b0\u1ee3c. H\u00e3y d\u00f9ng n\u00fat Xu\u1ea5t c\u1ea5u h\u00ecnh JSON.", "err");
+        }
+      }
+
+      function parseImportedConfigJson(parsed) {
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+        if (parsed.config && typeof parsed.config === "object" && !Array.isArray(parsed.config)) return parsed.config;
+        const looksLikeCfg = ["students","turns","rewards","fx","special","rewardMode","envelopeMode"].some((k) => Object.prototype.hasOwnProperty.call(parsed, k));
+        return looksLikeCfg ? parsed : null;
+      }
+
+      async function importConfigJsonAction() {
+        const file = el.configJsonFile && el.configJsonFile.files && el.configJsonFile.files[0];
+        if (!file) return;
+        try {
+          const rawText = await file.text();
+          const parsed = JSON.parse(String(rawText || "").replace(/^\uFEFF/, ""));
+          const importedCfg = parseImportedConfigJson(parsed);
+          if (!importedCfg) {
+            showToast("File JSON c\u1ea5u h\u00ecnh kh\u00f4ng h\u1ee3p l\u1ec7.", "err");
+            return;
+          }
+          if (!confirm("\u00c1p d\u1ee5ng c\u1ea5u h\u00ecnh t\u1eeb file JSON?\n- Ch\u1ec9 thay c\u1ea5u h\u00ecnh tr\u00f2 ch\u01a1i\n- Kh\u00f4ng x\u00f3a k\u1ebft qu\u1ea3 l\u1edbp hi\u1ec7n c\u00f3")) return;
+          state.cfg = mergeCfg(importedCfg);
+          if (!saveJson(LS.cfg, state.cfg)) {
+            showToast("Kh\u00f4ng l\u01b0u \u0111\u01b0\u1ee3c c\u1ea5u h\u00ecnh v\u00e0o tr\u00ecnh duy\u1ec7t.", "err");
+            return;
+          }
+          maybeMusic();
+          renderAll();
+          showToast("\u0110\u00e3 nh\u1eadp c\u1ea5u h\u00ecnh JSON.", "ok");
+        } catch (_) {
+          showToast("Kh\u00f4ng \u0111\u1ecdc \u0111\u01b0\u1ee3c file JSON c\u1ea5u h\u00ecnh.", "err");
+        } finally {
+          if (el.configJsonFile) el.configJsonFile.value = "";
+        }
+      }
+
       function exportCsvAction() {
         const st = classStats();
         const rows = [["Ten","So luot da mo","So luot toi da","Tong thuong (so)","Tong thuong hien thi","Chi tiet phan thuong","Lan choi cuoi"]];
@@ -1595,6 +2019,14 @@
       }
       function buildFanHtml(isFullscreen) {
         const n = clampI(envelopeCount(), 6, 120, 24);
+        const themes = [
+          { cls: "theme-phuc", word: "PH\u00daC", seal: "T\u1ebeT" },
+          { cls: "theme-loc", word: "L\u1ed8C", seal: "T\u1ebeT" },
+          { cls: "theme-tai", word: "T\u00c0I", seal: "T\u1ebeT" },
+          { cls: "theme-xuan", word: "XU\u00c2N", seal: "T\u1ebeT" },
+          { cls: "theme-an", word: "TH\u1ecc", seal: "T\u1ebeT" },
+          { cls: "theme-may", word: "NG\u00c2N", seal: "T\u1ebeT" }
+        ];
         const angleMax = isFullscreen ? 76 : 68;
         const a1 = -Math.min(angleMax, (isFullscreen ? 30 : 24) + n * (isFullscreen ? .76 : .82));
         const a2 = Math.min(angleMax, (isFullscreen ? 30 : 24) + n * (isFullscreen ? .76 : .82));
@@ -1610,9 +2042,23 @@
           const x = (t - .5) * spread * xScale;
           const y = Math.abs(t - .5) * yScale + yBase;
           const delay = Math.min(isFullscreen ? 520 : 420, Math.round(Math.abs(i - mid) * (isFullscreen ? 18 : 16)));
+          const idleDelay = delay + 540 + ((i * 37) % 180);
+          const idleDur = (isFullscreen ? 3400 : 2800) + ((i * 131) % 900);
+          const glowDur = Math.max(2200, idleDur - 260 + ((i * 29) % 220));
+          const tiltDur = idleDur + 420 + ((i * 23) % 300);
+          const tiltDelay = idleDelay + 90 + ((i * 17) % 120);
+          const bob = (isFullscreen ? 4 : 3) + (i % 4);
+          const sway = (isFullscreen ? 2 : 1) + (i % 3);
+          const sideSign = t < 0.5 ? -1 : (t > 0.5 ? 1 : (i % 2 ? 1 : -1));
+          const tilt = sideSign * ((isFullscreen ? 1.2 : 0.9) + ((i % 4) * 0.22));
+          const edge = Math.abs(t - .5) * 2;
+          const popX = sideSign * ((isFullscreen ? 22 : 12) + edge * (isFullscreen ? 94 : 52));
+          const popY = -((isFullscreen ? 28 : 18) + edge * (isFullscreen ? 18 : 10));
+          const hoverScale = (isFullscreen ? 1.12 : 1.09) - edge * (isFullscreen ? .012 : .01);
           const tr = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
           const used = state.ui.openedEnv.has(i);
-          html.push(`<button class="env ${used ? "used" : ""}" data-i="${i}" style="--t:${tr};--d:${delay}ms;transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>Tết</span></button>`);
+          const theme = themes[(i + (isFullscreen ? 1 : 0)) % themes.length];
+          html.push(`<button class="env ${theme.cls} ${used ? "used" : ""}" data-i="${i}" data-word="${theme.word}" title="Bao lì xì ${theme.word}" aria-label="Bao lì xì ${theme.word}" style="--t:${tr};--d:${delay}ms;--idleDelay:${idleDelay}ms;--idleDur:${idleDur}ms;--glowDur:${glowDur}ms;--tiltDur:${tiltDur}ms;--tiltDelay:${tiltDelay}ms;--tilt:${tilt.toFixed(2)}deg;--bob:${bob}px;--sway:${sway}px;--popX:${popX.toFixed(1)}px;--popY:${popY.toFixed(1)}px;--hoverScale:${hoverScale.toFixed(3)};transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>${theme.seal}</span></button>`);
         }
         return html.join("");
       }
@@ -1621,7 +2067,7 @@
         if (!wrapEl || !hintEl) return;
         if (mode === "badcfg") {
           wrapEl.innerHTML = "";
-          hintEl.textContent = "Giáo viên cần lưu cấu hình hợp lệ (tổng xác suất = 100%)";
+          hintEl.textContent = "Giáo viên cần cấu hình phần thưởng hợp lệ trước khi chơi";
           return;
         }
         if (mode === "nostudent") {

@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xòe Lì Xì Đầu Năm</title>
+  <style>
+    :root{
+      --bg1:#8c0e12;--bg2:#5f0608;--card:#fff6dc;--card2:#fff0c4;--line:#d9b173;
+      --red:#c9142d;--red2:#a60a22;--gold:#f6b700;--gold2:#ffd75d;--ink:#3b1c13;
+      --muted:#7b5d52;--ok:#138a55;--warn:#8f5200;--danger:#b42318;
+      --radius:16px;--shadow:0 14px 30px rgba(22,4,4,.22);
+      --font:Tahoma, "Segoe UI", sans-serif;--title:Georgia, serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      font-family:var(--font);color:var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,216,93,.18), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(255,180,70,.16), transparent 32%),
+        linear-gradient(180deg,var(--bg1),#72090d 45%, var(--bg2));
+    }
+    body.fan-overlay-open{overflow:hidden}
+    .app{position:relative;z-index:1;max-width:1240px;margin:12px auto 22px;padding:0 10px;display:grid;gap:12px}
+    .hero{
+      background:linear-gradient(145deg, rgba(255,221,123,.14), transparent 40%), rgba(73,7,10,.84);
+      color:#fff3cc;border:1px solid rgba(255,220,120,.25);border-radius:20px;padding:12px;
+      display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;
+      box-shadow:0 14px 32px rgba(11,2,2,.3)
+    }
+    .heroTitle{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:28px;
+      background:linear-gradient(180deg,var(--gold2),var(--gold));color:#8b0909;flex:none
+    }
+    .hero h1{margin:0;font-family:var(--title);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.05}
+    .hero p{margin:.2rem 0 0;font-size:.95rem;color:#ffefc0}
+    .heroActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+    .layout{display:grid;grid-template-columns:1.06fr .94fr;gap:12px;align-items:start}
+    .app.role-student .layout,
+    .app.role-teacher .layout{grid-template-columns:1fr}
+    .app.role-student #adminPanel{display:none}
+    .app.role-teacher #studentPanel{display:none}
+    .panel{
+      background:linear-gradient(180deg,#fff9ea,#fff0ca);
+      border-radius:18px;border:1px solid rgba(185,117,23,.15);box-shadow:var(--shadow);overflow:hidden
+    }
+    .panelHd{
+      padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+      background:linear-gradient(180deg, rgba(255,223,137,.24), rgba(255,255,255,.08));
+      border-bottom:1px solid rgba(185,117,23,.14)
+    }
+    .panelHd h2{margin:0;font-size:1.02rem}
+    .panelBd{padding:12px;display:grid;gap:12px}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,247,226,.92));
+      border:1px solid rgba(185,117,23,.12);border-radius:14px;padding:12px;display:grid;gap:10px
+    }
+    .card h3{margin:0;font-size:.98rem}
+    .subCard{
+      background:rgba(255,255,255,.62);border:1px solid rgba(185,117,23,.12);border-radius:12px;padding:10px;
+      display:grid;gap:8px
+    }
+
+    .grid{display:grid;gap:10px}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .field{display:grid;gap:6px;font-size:.9rem;font-weight:700;color:#6e2b16}
+    .field .lbl{height:1.15em}
+    input,textarea,select{
+      width:100%;font:inherit;color:var(--ink);background:#fffdf7;border:1px solid rgba(132,67,26,.24);
+      border-radius:11px;padding:10px 11px;outline:none
+    }
+    textarea{resize:vertical;min-height:86px}
+    input:focus,textarea:focus,select:focus{border-color:rgba(246,183,0,.92);box-shadow:0 0 0 4px rgba(246,183,0,.18)}
+
+    .studentForm{display:grid;grid-template-columns:1fr auto;gap:8px}
+    .chips{display:flex;gap:6px;flex-wrap:wrap;min-height:32px;align-content:flex-start}
+    .badge{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:.84rem;
+      font-weight:800;background:#fff0c4;color:#7f4d00;border:1px solid rgba(144,86,12,.1)
+    }
+    .badge.ok{background:#e9fff4;color:#08663f}
+    .badge.warn{background:#fff2d8;color:#8f5200}
+    .badge.danger{background:#ffe6e3;color:#9a1d15}
+
+    .btn{
+      border:none;border-radius:11px;padding:10px 12px;font:inherit;font-weight:800;cursor:pointer;
+      transition:transform .12s ease, opacity .12s ease;box-shadow:0 6px 12px rgba(31,9,6,.12)
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:none}
+    .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+    .btn.red{background:linear-gradient(180deg,var(--red),var(--red2));color:#fff}
+    .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#633600}
+    .btn.soft{background:linear-gradient(180deg,#f6f0e4,#eadfc8);color:#5c4134}
+    .btn.green{background:linear-gradient(180deg,#23a96c,#148b55);color:#fff}
+    .btn.danger{background:linear-gradient(180deg,#d84d41,#b42318);color:#fff}
+    .btn.ghost{background:rgba(255,255,255,.07);color:#fff4cb;border:1px solid rgba(255,218,117,.2);box-shadow:none}
+    .btn.active{box-shadow:0 0 0 3px rgba(255,215,93,.25) inset}
+    .btn.sm{padding:6px 9px;font-size:.82rem;box-shadow:none}
+    .btnRow{display:flex;gap:8px;flex-wrap:wrap}
+
+    .stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .stats4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    .statBox,.statCard{
+      background:linear-gradient(180deg,#fffaf0,#ffeec0);border:1px solid rgba(185,117,23,.14);border-radius:12px;padding:10px
+    }
+    .statBox span,.statCard span{display:block;font-size:.82rem;color:#8b654a;font-weight:700}
+    .statBox b,.statCard b{display:block;margin-top:4px;font-size:1.08rem;color:#7f150d;line-height:1.1}
+
+    .list{display:grid;gap:8px;max-height:180px;overflow:auto}
+    .item{
+      display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:11px;
+      background:rgba(255,255,255,.7);border:1px solid rgba(185,117,23,.12)
+    }
+    .item .t{font-weight:800;color:#7d170f}
+    .item .s{font-size:.82rem;color:var(--muted)}
+    .item .v{font-weight:800;color:#945600;white-space:nowrap}
+
+    .fanStage{
+      position:relative;min-height:315px;border-radius:14px;padding:10px;overflow:hidden;
+      background:radial-gradient(circle at 50% 10%, rgba(255,220,120,.17), transparent 45%), linear-gradient(180deg,#fffdf7,#fff3d3);
+      border:1px solid rgba(185,117,23,.14)
+    }
+    .fanWrap{position:relative;width:100%;height:290px}
+    .fanHint{
+      position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+      background:rgba(255,255,255,.85);border:1px solid rgba(185,117,23,.14);border-radius:999px;
+      padding:6px 10px;font-size:.84rem;color:#8a6248;text-align:center;max-width:92%
+    }
+    .env{
+      position:absolute;left:50%;top:58%;width:72px;height:108px;transform-origin:50% 92%;
+      border-radius:10px;border:1px solid rgba(120,26,18,.14);
+      background:linear-gradient(160deg, rgba(255,255,255,.12), transparent 45%), linear-gradient(180deg,#da1d34,#b90d25);
+      box-shadow:0 8px 14px rgba(88,22,9,.2);cursor:pointer;transition:transform .2s ease, opacity .2s ease
+    }
+    .env::before{
+      content:"";position:absolute;left:8px;right:8px;top:8px;height:22px;border-radius:8px;
+      background:linear-gradient(180deg,var(--gold2),var(--gold))
+    }
+    .env::after{
+      content:"福";position:absolute;left:0;right:0;bottom:13px;text-align:center;color:#ffd869;font-weight:900;font-size:23px
+    }
+    .env > span{
+      position:absolute;left:50%;top:34px;transform:translateX(-50%);
+      width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;
+      color:#7b0909;background:radial-gradient(circle at 32% 28%, #fff7b7, #f4b100 70%);border:2px solid rgba(255,255,255,.4)
+    }
+    .env:hover{transform:var(--t) translateY(-4px)}
+    .env.used{opacity:.15;pointer-events:none;filter:grayscale(.2)}
+    .env.opening{animation:openEnv .46s ease forwards;pointer-events:none}
+    @keyframes openEnv{
+      0%{transform:var(--t) scale(1);opacity:1}
+      40%{transform:var(--t) translateY(-10px) scale(1.03)}
+      100%{transform:var(--t) translateY(-28px) scale(1.07);opacity:0}
+    }
+
+    /* Fan stage visual upgrade: bigger envelopes + staged fan-out animation */
+    .fanStage{
+      min-height:430px;
+      border-radius:16px;
+      padding:12px;
+      background:
+        radial-gradient(circle at 50% 6%, rgba(255,226,136,.30), transparent 44%),
+        radial-gradient(circle at 18% 28%, rgba(255,184,76,.12), transparent 38%),
+        radial-gradient(circle at 82% 22%, rgba(255,124,72,.10), transparent 36%),
+        linear-gradient(180deg,#fffef9,#fff6df 55%, #ffefc8);
+    }
+    .fanStage::before{
+      content:"";position:absolute;left:6%;right:6%;bottom:26px;height:26px;pointer-events:none;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(86,26,9,.18), rgba(86,26,9,0) 70%);
+      filter:blur(10px)
+    }
+    .fanStage::after{
+      content:"";position:absolute;inset:auto -8% 14px -8%;height:110px;pointer-events:none;
+      background:
+        radial-gradient(circle at 15% 80%, rgba(255,210,102,.18), transparent 55%),
+        radial-gradient(circle at 50% 85%, rgba(255,170,68,.16), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(255,210,102,.18), transparent 55%);
+      opacity:.9
+    }
+    .fanWrap{height:398px}
+    .fanWrap::before{
+      content:"";position:absolute;left:50%;bottom:48px;transform:translateX(-50%);
+      width:min(92%,560px);height:160px;border-radius:50%;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255,225,137,.22), transparent 64%),
+        radial-gradient(circle at 50% 70%, rgba(159,57,20,.12), transparent 72%);
+      pointer-events:none;
+    }
+    .env{
+      width:94px;height:142px;border-radius:12px;
+      border:1px solid rgba(120,26,18,.16);
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.16) 8%, rgba(255,255,255,0) 34%),
+        radial-gradient(circle at 50% -10%, rgba(255,215,120,.18), transparent 42%),
+        linear-gradient(180deg,#e3243d,#c1112b 58%, #aa0d22);
+      box-shadow:
+        0 14px 22px rgba(88,22,9,.20),
+        inset 0 1px 0 rgba(255,255,255,.18);
+      transition:transform .22s ease, opacity .22s ease, filter .22s ease;
+      animation:fanDealXL .46s cubic-bezier(.2,.85,.2,1) both;
+      animation-delay:var(--d,0ms);
+      overflow:hidden;
+    }
+    .env::before{
+      left:10px;right:10px;top:10px;height:28px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,0) 35%),
+        linear-gradient(180deg,var(--gold2),var(--gold));
+      box-shadow:inset 0 -3px 6px rgba(0,0,0,.12);
+    }
+    .env::after{
+      bottom:16px;
+      font-size:30px;
+      letter-spacing:1px;
+      text-shadow:0 2px 0 rgba(115,10,10,.28);
+    }
+    .env > span{
+      top:44px;
+      width:34px;height:34px;
+      font-size:12px;
+      border:2px solid rgba(255,255,255,.5);
+      box-shadow:0 0 0 1px rgba(126,44,10,.12), 0 0 16px rgba(255,214,94,.25);
+      animation:sealPulseXL 1.8s ease-in-out infinite;
+    }
+    .env > span::after{
+      content:"";
+      position:absolute;
+      inset:-7px;
+      border-radius:50%;
+      border:1px solid rgba(255,233,160,.35);
+      opacity:0;
+      animation:haloXL 1.8s ease-out infinite;
+    }
+    .env:hover{
+      transform:var(--t) translateY(-8px) scale(1.03);
+      filter:drop-shadow(0 12px 18px rgba(95,26,10,.22));
+    }
+    .env:focus-visible{
+      outline:none;
+      box-shadow:0 0 0 4px rgba(246,183,0,.25), 0 14px 22px rgba(88,22,9,.2), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .env.opening{
+      animation:openEnvXL .48s ease forwards;
+    }
+    @keyframes fanDealXL{
+      0%{transform:translate(-50%,-50%) translate(0px,120px) rotate(0deg) scale(.72);opacity:0}
+      65%{opacity:1}
+      100%{transform:var(--t) scale(1);opacity:1}
+    }
+    @keyframes openEnvXL{
+      0%{transform:var(--t) scale(1);opacity:1}
+      38%{transform:var(--t) translateY(-14px) scale(1.08)}
+      70%{transform:var(--t) translateY(-24px) scale(1.12)}
+      100%{transform:var(--t) translateY(-44px) scale(1.14);opacity:0}
+    }
+    @keyframes sealPulseXL{
+      0%,100%{transform:translateX(-50%) scale(1)}
+      50%{transform:translateX(-50%) scale(1.07)}
+    }
+    @keyframes haloXL{
+      0%{opacity:0;transform:scale(.72)}
+      30%{opacity:.42}
+      100%{opacity:0;transform:scale(1.34)}
+    }
+
+    .lockedBox{
+      border:1px dashed rgba(185,117,23,.25);border-radius:14px;background:linear-gradient(180deg,#fffaf0,#fff0ca);
+      padding:14px;text-align:center;display:grid;gap:8px;color:#7a4527
+    }
+    .lockedBox .big{font-size:2rem}
+    .lockedBox p{margin:0;color:#8a6248}
+    .adminGrid{display:grid;grid-template-columns:1.04fr .96fr;gap:12px}
+    .rowBetween{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .radioWrap{display:flex;flex-wrap:wrap;gap:8px}
+    .radioWrap label{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;
+      border:1px solid rgba(185,117,23,.18);background:rgba(255,255,255,.8);font-weight:700;color:#613116
+    }
+    .radioWrap input{width:auto;padding:0;box-shadow:none}
+
+    .rewardHead,.rewardRow{
+      display:grid;grid-template-columns:1.25fr 1fr .65fr auto;gap:8px;align-items:center
+    }
+    .rewardHead{font-size:.82rem;font-weight:800;color:#7a4f35;padding:0 2px}
+    .rewardRow{margin-top:8px}
+    .rewardRow input{padding:9px 10px}
+    .rewardRow .btn{padding:9px 10px}
+
+    .toggleRow{
+      display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;
+      border-radius:11px;border:1px solid rgba(185,117,23,.12);background:rgba(255,255,255,.6)
+    }
+    .switch{position:relative;width:54px;height:30px;display:inline-block;flex:none}
+    .switch input{opacity:0;position:absolute;inset:0}
+    .switch span{
+      position:absolute;inset:0;border-radius:999px;background:#d5bba0;transition:.2s;cursor:pointer
+    }
+    .switch span::before{
+      content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;
+      background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:.2s
+    }
+    .switch input:checked + span{background:linear-gradient(180deg,#2bb975,#168e58)}
+    .switch input:checked + span::before{transform:translateX(24px)}
+
+    .probWrap{display:grid;gap:6px}
+    .bar{
+      height:14px;border-radius:999px;overflow:hidden;background:#f3deba;border:1px solid rgba(185,117,23,.14)
+    }
+    .bar > div{
+      height:100%;width:0;background:linear-gradient(90deg,#d44638,#f6b700);transition:width .18s ease
+    }
+    .bar > div.ok{background:linear-gradient(90deg,#1aa463,#64d18f)}
+
+    .tableWrap{
+      overflow:auto;border-radius:12px;border:1px solid rgba(185,117,23,.12);background:rgba(255,255,255,.72)
+    }
+    table{width:100%;border-collapse:collapse;min-width:520px}
+    th,td{padding:9px 8px;text-align:left;border-bottom:1px solid rgba(185,117,23,.1);font-size:.9rem;vertical-align:top}
+    th{background:rgba(255,240,201,.7);color:#6a3118;font-weight:900;position:sticky;top:0}
+    tr:last-child td{border-bottom:none}
+
+    .chip{
+      display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:.85rem;font-weight:800;
+      background:rgba(255,255,255,.84);border:1px solid rgba(185,117,23,.14);color:#6f3317
+    }
+    .chip button{border:none;background:transparent;color:#7b1f18;cursor:pointer;font-weight:900;padding:0 2px}
+    .note{font-size:.83rem;color:var(--muted)}
+    .hidden{display:none!important}
+    .disabled{opacity:.55;pointer-events:none}
+    .empty{
+      border:1px dashed rgba(185,117,23,.22);border-radius:12px;padding:10px;text-align:center;
+      color:#7e5f50;font-weight:700;background:rgba(255,255,255,.52)
+    }
+
+    .fanFullscreen{
+      position:fixed;inset:0;z-index:48;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,220,112,.14), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(255,170,70,.12), transparent 32%),
+        rgba(18,6,6,.72);
+      backdrop-filter:blur(4px);
+      display:grid;
+      place-items:center;
+      padding:0;
+    }
+    .fanFullscreenShell{
+      width:100%;
+      height:100%;
+      display:block;
+      background:transparent;
+      border:none;
+      border-radius:0;
+      padding:0;
+      box-shadow:none;
+    }
+    .fanFullscreenTop{
+      display:none;
+    }
+    .fanStageFullscreen{
+      min-height:unset;
+      height:100%;
+      padding:0;
+      border-radius:0;
+      border:none;
+      box-shadow:none;
+      background:transparent;
+    }
+    .fanStageFullscreen::before,
+    .fanStageFullscreen::after{display:none}
+    .fanWrapFullscreen{
+      height:100%;
+      min-height:100%;
+    }
+    .fanStageFullscreen .fanHint{
+      display:none;
+    }
+    .fanStageFullscreen .env{
+      width:152px;
+      height:230px;
+      border-radius:16px;
+    }
+    .fanStageFullscreen .env::before{
+      left:14px;right:14px;top:14px;height:40px;border-radius:12px;
+    }
+    .fanStageFullscreen .env::after{
+      bottom:22px;
+      font-size:46px;
+    }
+    .fanStageFullscreen .env > span{
+      top:68px;
+      width:50px;height:50px;
+      font-size:15px;
+    }
+    .fanStageFullscreen .fanWrap::before{
+      width:min(92%,980px);
+      height:260px;
+      bottom:62px;
+      opacity:.95;
+    }
+
+    .modal{
+      position:fixed;inset:0;background:rgba(17,6,6,.55);backdrop-filter:blur(2px);display:grid;place-items:center;
+      padding:14px;z-index:50
+    }
+    .modalCard{
+      width:min(520px,100%);background:linear-gradient(180deg,#fffdf7,#fff0cc);border-radius:16px;
+      border:1px solid rgba(185,117,23,.17);box-shadow:0 18px 40px rgba(20,5,5,.3);overflow:hidden
+    }
+    .modalHd{
+      padding:10px 12px;border-bottom:1px solid rgba(185,117,23,.12);display:flex;justify-content:space-between;align-items:center;gap:8px;
+      background:linear-gradient(180deg, rgba(255,227,147,.3), transparent)
+    }
+    .modalHd h3{margin:0;font-size:1rem}
+    .modalBody{padding:12px;display:grid;gap:10px}
+    .modalFt{padding:0 12px 12px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+    .rewardPopup{text-align:center;display:grid;gap:8px}
+    .rewardIcon{
+      width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:34px;
+      background:radial-gradient(circle at 32% 28%, #fff7b8, #f4b100 70%);color:#7f140d;border:3px solid rgba(255,255,255,.65)
+    }
+    .rewardPopup .ttl{font-size:1.18rem;font-weight:900;color:#8a130d}
+    .rewardPopup .val{font-size:1.03rem;font-weight:800;color:#9b5600}
+    .rewardPopup .sub{font-size:.88rem;color:var(--muted)}
+
+    .fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:58}
+    .spark{
+      position:absolute;width:9px;height:9px;border-radius:50%;background:var(--c,#ffd166);
+      box-shadow:0 0 10px var(--c,#ffd166), 0 0 20px rgba(255,209,102,.22);animation:fw 900ms ease-out forwards
+    }
+    .ring{
+      position:absolute;width:12px;height:12px;border-radius:50%;
+      border:2px solid var(--c,#ffd166);
+      box-shadow:0 0 12px rgba(255,209,102,.28);
+      animation:ringPop 760ms ease-out forwards
+    }
+    .confetti{
+      position:absolute;width:7px;height:14px;border-radius:2px;
+      background:var(--c,#ffd166);
+      transform:translate(-50%,-50%) rotate(var(--rot,0deg));
+      box-shadow:0 0 8px rgba(255,209,102,.2);
+      animation:confettiDrop 1100ms cubic-bezier(.18,.8,.2,1) forwards
+    }
+    .flash{
+      position:absolute;inset:0;
+      background:radial-gradient(circle at var(--x,50%) var(--y,35%), rgba(255,238,183,.18), rgba(255,238,183,0) 35%);
+      animation:flashPulse 520ms ease-out forwards
+    }
+    .emojiPop{
+      position:absolute;
+      left:var(--x,50%);top:var(--y,50%);
+      transform:translate(-50%,-50%);
+      font-size:clamp(18px, 2.6vw, 28px);
+      filter:drop-shadow(0 4px 8px rgba(0,0,0,.18));
+      animation:emojiFloat 1000ms ease-out forwards
+    }
+    @keyframes fw{
+      0%{transform:translate(0,0) scale(.6);opacity:1}
+      80%{opacity:1}
+      100%{transform:translate(var(--dx,0),var(--dy,0)) scale(.2);opacity:0}
+    }
+    @keyframes ringPop{
+      0%{transform:translate(-50%,-50%) scale(.3);opacity:.95}
+      100%{transform:translate(-50%,-50%) scale(8.2);opacity:0}
+    }
+    @keyframes confettiDrop{
+      0%{opacity:0;transform:translate(-50%,-50%) translate(0,0) rotate(var(--rot,0deg)) scale(.8)}
+      8%{opacity:1}
+      100%{
+        opacity:0;
+        transform:translate(-50%,-50%) translate(var(--dx,0),var(--dy,0)) rotate(calc(var(--rot,0deg) + 220deg)) scale(.7)
+      }
+    }
+    @keyframes flashPulse{
+      0%{opacity:0}
+      25%{opacity:1}
+      100%{opacity:0}
+    }
+    @keyframes emojiFloat{
+      0%{opacity:0;transform:translate(-50%,-50%) translateY(10px) scale(.8)}
+      20%{opacity:1}
+      100%{opacity:0;transform:translate(-50%,-50%) translateY(-54px) scale(1.08)}
+    }
+    .toasts{position:fixed;right:10px;bottom:10px;z-index:60;display:grid;gap:8px;max-width:min(360px,calc(100% - 20px))}
+    .toast{
+      background:rgba(40,10,10,.92);color:#fff4d2;border:1px solid rgba(255,216,116,.18);border-radius:12px;
+      padding:10px 12px;font-weight:700;box-shadow:0 10px 24px rgba(8,2,2,.25);transition:.18s
+    }
+    .toast.ok{background:rgba(13,92,58,.94)}
+    .toast.warn{background:rgba(120,67,0,.94)}
+    .toast.err{background:rgba(148,28,19,.95)}
+
+    @media (max-width:1080px){
+      .layout{grid-template-columns:1fr}
+      .adminGrid{grid-template-columns:1fr}
+    }
+    @media (max-width:760px){
+      .app{padding:0 6px;margin:8px auto 16px;gap:8px}
+      .hero,.panelBd,.panelHd{padding:10px}
+      .studentForm{grid-template-columns:1fr}
+      .stats3{grid-template-columns:1fr}
+      .stats4{grid-template-columns:1fr 1fr}
+      .g3,.g2{grid-template-columns:1fr}
+      .rewardHead{display:none}
+      .rewardRow{grid-template-columns:1fr}
+      .fanStage{min-height:350px}
+      .fanWrap{height:320px}
+      .env{width:76px;height:116px}
+      .fanFullscreen{padding:0}
+      .fanFullscreenShell{height:100%;padding:0;gap:0}
+      .fanWrapFullscreen{min-height:100%}
+      .fanStageFullscreen .env{width:108px;height:164px;border-radius:14px}
+      .fanStageFullscreen .env::before{left:10px;right:10px;top:10px;height:29px;border-radius:9px}
+      .fanStageFullscreen .env::after{font-size:34px;bottom:16px}
+      .fanStageFullscreen .env > span{top:48px;width:36px;height:36px;font-size:12px}
+      .fanStageFullscreen .fanWrap::before{width:min(95%,620px);height:180px;bottom:50px}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="hero">
+      <div class="heroTitle">
+        <div class="logo">🧧</div>
+        <div>
+          <h1>Xòe Lì Xì</h1>
+          <!-- <p>Game lì xì đầu năm cho lớp học - Giáo viên cấu hình, học sinh mở bao</p> -->
+        </div>
+      </div>
+      <div class="heroActions">
+        <button id="btnStudentMode" class="btn ghost">👨‍🎓 Chế độ Học sinh</button>
+        <button id="btnAdminMode" class="btn gold">🎓 Chế độ Giáo viên</button>
+        <span id="modeBadge" class="badge">Đang xem: Học sinh</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel" id="studentPanel">
+        <div class="panelHd">
+          <h2>👨‍🎓 Chế độ Học sinh</h2>
+          <span id="cfgReadyBadge" class="badge warn">Cấu hình chưa sẵn sàng</span>
+        </div>
+        <div class="panelBd">
+          <div class="card">
+            <h3>📝 Nhập tên học sinh</h3>
+            <div class="studentForm">
+              <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Văn A">
+              <button id="btnStartStudent" class="btn red">Vào mở lì xì</button>
+            </div>
+            <div id="studentStatus" class="chips"></div>
+          </div>
+
+          <div class="card">
+            <h3>📌 Thông tin lượt chơi</h3>
+            <div class="stats3">
+              <div class="statBox"><span>Học sinh</span><b id="curStudentName">Chưa chọn</b></div>
+              <div class="statBox"><span>Lượt còn lại</span><b id="curRemaining">0</b></div>
+              <div class="statBox"><span>Tổng thưởng</span><b id="curTotalReward">0đ</b></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🧧 Xòe bao lì xì</h3>
+            <div class="rowBetween">
+              <span class="note">Học sinh có thể mở màn hình chọn lớn để tự chọn bao lì xì dễ hơn.</span>
+              <button id="btnOpenFanFullscreen" class="btn gold sm">🧧 Mở màn hình chọn lớn</button>
+            </div>
+            <div id="fanStage" class="fanStage">
+              <div id="fanWrap" class="fanWrap"></div>
+              <div id="fanHint" class="fanHint">Nhập tên học sinh để bắt đầu</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🏅 Lịch sử nhận thưởng</h3>
+            <div id="studentHistory" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="adminPanel">
+        <div class="panelHd">
+          <h2>🎓 Bảng điều khiển giáo viên</h2>
+          <span id="adminBadge" class="badge warn">Đang khóa</span>
+        </div>
+        <div class="panelBd">
+          <div id="adminLocked" class="lockedBox">
+            <div class="big">🔒</div>
+            <div><b>Chế độ giáo viên đang khóa</b></div>
+            <p>Bấm "Chế độ Giáo viên" và nhập mật khẩu để mở bảng điều khiển.</p>
+            <button id="btnOpenAdminFromPanel" class="btn gold">Mở Chế độ Giáo viên</button>
+          </div>
+
+          <div id="adminContent" class="hidden">
+            <div class="adminGrid">
+              <div class="card">
+                <h3>⚙️ Thiết lập trò chơi</h3>
+                <div class="grid g3">
+                  <label class="field">1) Số học sinh trong lớp
+                    <input id="cfgStudents" type="number" min="1">
+                  </label>
+                  <label class="field">2) Số lượt mở / học sinh
+                    <input id="cfgTurns" type="number" min="1" max="10">
+                  </label>
+                  <label class="field">Mật khẩu giáo viên
+                    <input id="cfgAdminPass" type="password" placeholder="Mặc định: 1234">
+                  </label>
+                </div>
+
+                <div class="subCard">
+                  <div class="rowBetween">
+                    <b>3) Tổng số bao lì xì hiển thị</b>
+                    <span id="envelopeCountNow" class="badge">0 bao</span>
+                  </div>
+                  <div class="radioWrap">
+                    <label><input type="radio" name="envelopeMode" value="auto"> Auto theo sĩ số x lượt</label>
+                    <label><input type="radio" name="envelopeMode" value="manual"> Nhập tay</label>
+                  </div>
+                  <label class="field">Số bao (khi nhập tay)
+                    <input id="cfgEnvelopeManual" type="number" min="1">
+                  </label>
+                </div>
+
+                <label class="field">Danh sách lớp (tuỳ chọn, mỗi dòng 1 tên)
+                  <textarea id="cfgRoster" rows="4" placeholder="Nhập để theo dõi chính xác học sinh chưa chơi"></textarea>
+                </label>
+
+                <div class="subCard">
+                  <div class="rowBetween">
+                    <b>4) Danh sách phần thưởng</b>
+                    <button id="btnAddReward" class="btn soft">➕ Thêm</button>
+                  </div>
+                  <div class="rewardHead">
+                    <span>Tên phần thưởng</span>
+                    <span>Giá trị / mô tả</span>
+                    <span>Xác suất %</span>
+                    <span></span>
+                  </div>
+                  <div id="rewardRows"></div>
+
+                  <div class="toggleRow">
+                    <span><b>🌟 Giải đặc biệt</b></span>
+                    <label class="switch"><input id="cfgSpecialEnabled" type="checkbox"><span></span></label>
+                  </div>
+                  <div id="specialBox" class="grid g3">
+                    <label class="field">Tên giải đặc biệt
+                      <input id="cfgSpecialName" type="text">
+                    </label>
+                    <label class="field">Giá trị / mô tả
+                      <input id="cfgSpecialValue" type="text">
+                    </label>
+                    <label class="field">Xác suất %
+                      <input id="cfgSpecialProb" type="number" min="0" step="0.1">
+                    </label>
+                  </div>
+
+                  <div class="probWrap">
+                    <div class="rowBetween">
+                      <b>Tổng xác suất</b>
+                      <span id="probBadge" class="badge warn">0% / 100%</span>
+                    </div>
+                    <div class="bar"><div id="probBar"></div></div>
+                  </div>
+                </div>
+
+                <div class="subCard">
+                  <b>🎁 BONUS: Cách chọn kết quả</b>
+                  <div class="radioWrap" id="rewardModeWrap">
+                    <label><input type="radio" name="rewardMode" value="fair"> Random công bằng tuyệt đối</label>
+                    <label><input type="radio" name="rewardMode" value="preset"> Giáo viên kiểm soát trước kết quả</label>
+                  </div>
+                  <div id="presetBox">
+                    <div class="grid g2">
+                      <label class="field">Chọn phần thưởng đưa vào hàng chờ
+                        <select id="presetSelect"></select>
+                      </label>
+                      <div class="field">
+                        <span class="lbl">&nbsp;</span>
+                        <button id="btnPresetAdd" class="btn soft">➕ Thêm vào hàng chờ</button>
+                      </div>
+                    </div>
+                    <div class="rowBetween">
+                      <span id="presetCount" class="badge">Hàng chờ: 0</span>
+                      <button id="btnPresetClear" class="btn danger">🗑 Xóa hàng chờ</button>
+                    </div>
+                    <div id="presetList" class="chips"></div>
+                  </div>
+                </div>
+
+                <div class="subCard">
+                  <b>5) Hiệu ứng</b>
+                  <div class="toggleRow"><span>🎵 Nhạc nền</span><label class="switch"><input id="cfgMusic" type="checkbox"><span></span></label></div>
+                  <div class="toggleRow"><span>🎆 Pháo hoa</span><label class="switch"><input id="cfgFireworks" type="checkbox"><span></span></label></div>
+                </div>
+
+                <div class="btnRow">
+                  <button id="btnSaveConfig" class="btn green">💾 Lưu cấu hình</button>
+                  <button id="btnResetAll" class="btn danger">♻️ Reset toàn bộ trò chơi</button>
+                  <button id="btnExportCsvTop" class="btn gold">📄 Xuất kết quả lớp</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>📊 Quản lý lớp</h3>
+                <div id="classStats" class="stats4"></div>
+
+                <div class="subCard">
+                  <div class="rowBetween"><b>Học sinh đã chơi</b><span id="playedBadge" class="badge">0 em</span></div>
+                  <div id="playedList" class="chips"></div>
+                </div>
+
+                <div class="subCard">
+                  <div class="rowBetween"><b>Học sinh chưa chơi</b><span id="unplayedBadge" class="badge warn">0 em</span></div>
+                  <div id="unplayedList" class="chips"></div>
+                  <div id="unplayedNote" class="note"></div>
+                </div>
+
+                <div class="subCard">
+                  <div class="rowBetween"><b>Bảng kết quả lớp</b><button id="btnExportCsvTable" class="btn gold sm">📄 CSV</button></div>
+                  <div class="tableWrap">
+                    <table>
+                      <thead>
+                        <tr><th>Tên</th><th>Số lượt đã mở</th><th>Tổng thưởng</th><th>Thao tác</th></tr>
+                      </thead>
+                      <tbody id="classTable"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="fanFullscreen" class="fanFullscreen hidden" role="dialog" aria-modal="true" aria-labelledby="fanFullscreenTitle">
+    <div class="fanFullscreenShell">
+      <div class="fanFullscreenTop">
+        <div>
+          <h3 id="fanFullscreenTitle">🧧 Chọn bao lì xì</h3>
+          <div id="fanFullscreenSub" class="note">Màn hình chọn lớn cho học sinh tự chọn</div>
+        </div>
+        <div class="btnRow">
+          <button id="btnFanFullscreenRefresh" class="btn soft sm" type="button">🔄 Xòe lại</button>
+          <button id="btnCloseFanFullscreen" class="btn red sm" type="button">✕ Đóng</button>
+        </div>
+      </div>
+      <div id="fanFullscreenStage" class="fanStage fanStageFullscreen">
+        <div id="fanFullscreenWrap" class="fanWrap fanWrapFullscreen"></div>
+        <div id="fanFullscreenHint" class="fanHint">Nhập tên học sinh để bắt đầu</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="modalHd">
+        <h3 id="modalTitle">Thông báo</h3>
+        <button id="modalCloseX" class="btn soft sm">✕</button>
+      </div>
+      <div id="modalBody" class="modalBody"></div>
+      <div class="modalFt">
+        <button id="modalOk" class="btn red">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="passModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="modalHd">
+        <h3>🎓 Mở Chế độ Giáo viên</h3>
+        <button id="passCloseX" class="btn soft sm">✕</button>
+      </div>
+      <div class="modalBody">
+        <label class="field">Nhập mật khẩu giáo viên
+          <input id="passInput" type="password" placeholder="Mặc định: 1234">
+        </label>
+        <div id="passError" class="badge danger hidden">Sai mật khẩu</div>
+      </div>
+      <div class="modalFt">
+        <button id="passCancel" class="btn soft">Hủy</button>
+        <button id="passOk" class="btn gold">Mở bảng điều khiển</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="fx" class="fx"></div>
+  <div id="toasts" class="toasts"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const LS = { cfg: "xoelixi_cfg_v1", data: "xoelixi_data_v1" };
+      const ADMIN_DEFAULT_PASS = "1234";
+
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+      const clone = (o) => JSON.parse(JSON.stringify(o));
+      const uid = (p = "id") => `${p}_${Math.random().toString(36).slice(2, 8)}_${Date.now().toString(36).slice(-4)}`;
+      const clampI = (v, min, max, fb) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb; };
+      const clampN = (v, min, max, fb) => { const n = Number(v); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb; };
+      const num = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+      const probTxt = (v) => { const n = num(v); return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, ""); };
+      const normName = (s) => String(s || "").trim().replace(/\s+/g, " ").toLocaleLowerCase("vi");
+      const pad2 = (n) => String(n).padStart(2, "0");
+      const fmtTime = (iso) => {
+        const d = new Date(iso); if (Number.isNaN(d.getTime())) return "";
+        return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      };
+      const moneyNum = (txt) => { const s = String(txt || "").replace(/[^\d]/g, ""); return s ? Number(s) || 0 : 0; };
+      const fmtMoney = (n) => `${Math.max(0, Math.round(num(n))).toLocaleString("vi-VN")}đ`;
+      const csvLine = (arr) => (arr || []).map((x) => { const t = String(x ?? ""); return /[",\r\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }).join(",");
+      const setVal = (el, v) => { const s = v == null ? "" : String(v); if (el && el.value !== s) el.value = s; };
+      const laterFocus = (el) => setTimeout(() => el && el.focus(), 20);
+
+      function parseRoster(txt) {
+        const seen = new Set(), out = [];
+        String(txt || "").split(/\r?\n/).forEach((line) => {
+          const name = line.trim().replace(/\s+/g, " ");
+          const k = normName(name);
+          if (!k || seen.has(k)) return;
+          seen.add(k); out.push(name);
+        });
+        return out;
+      }
+
+      function defaultCfg() {
+        return {
+          students: 45,
+          turns: 1,
+          envelopeMode: "auto",
+          envelopeManual: 45,
+          rosterText: "",
+          adminPass: ADMIN_DEFAULT_PASS,
+          rewardMode: "fair", // fair | preset
+          rewards: [
+            { id: uid("rw"), name: "Lì xì may mắn", value: "20.000đ", p: 45 },
+            { id: uid("rw"), name: "Lì xì đầu năm", value: "50.000đ", p: 30 },
+            { id: uid("rw"), name: "Quà học tập", value: "Bút + sổ", p: 20 }
+          ],
+          special: { enabled: true, id: "special_prize", name: "Giải đặc biệt", value: "100.000đ", p: 5 },
+          fx: { music: true, fireworks: true },
+          presetQueue: [],
+          savedAt: null
+        };
+      }
+
+      function defaultData() {
+        const now = new Date().toISOString();
+        return { students: {}, totalDraws: 0, totalMoney: 0, createdAt: now, updatedAt: now };
+      }
+
+      function mergeCfg(raw) {
+        const d = defaultCfg();
+        const s = raw && typeof raw === "object" ? raw : {};
+        d.students = clampI(s.students, 1, 9999, d.students);
+        d.turns = clampI(s.turns, 1, 20, d.turns);
+        d.envelopeMode = s.envelopeMode === "manual" ? "manual" : "auto";
+        d.envelopeManual = clampI(s.envelopeManual, 1, 500, d.envelopeManual);
+        d.rosterText = typeof s.rosterText === "string" ? s.rosterText : "";
+        d.adminPass = typeof s.adminPass === "string" && s.adminPass.trim() ? s.adminPass.trim() : ADMIN_DEFAULT_PASS;
+        d.rewardMode = s.rewardMode === "preset" ? "preset" : "fair";
+        if (Array.isArray(s.rewards) && s.rewards.length) {
+          d.rewards = s.rewards.map((r, i) => ({
+            id: typeof r.id === "string" && r.id ? r.id : uid(`rw${i}`),
+            name: typeof r.name === "string" ? r.name : "",
+            value: typeof r.value === "string" ? r.value : "",
+            p: clampN(r.p, 0, 100, 0)
+          }));
+        }
+        d.special = {
+          enabled: !!(s.special && s.special.enabled),
+          id: "special_prize",
+          name: String(s.special && s.special.name || d.special.name),
+          value: String(s.special && s.special.value || d.special.value),
+          p: clampN(s.special && s.special.p, 0, 100, d.special.p)
+        };
+        d.fx = {
+          // Mặc định bật nhạc nếu config cũ không có field này.
+          music: (s.fx && Object.prototype.hasOwnProperty.call(s.fx, "music")) ? !!s.fx.music : true,
+          fireworks: s.fx ? !!s.fx.fireworks : d.fx.fireworks
+        };
+        d.presetQueue = Array.isArray(s.presetQueue) ? s.presetQueue.filter((x) => typeof x === "string") : [];
+        d.savedAt = typeof s.savedAt === "string" ? s.savedAt : null;
+        return d;
+      }
+
+      function sanitizeData(raw) {
+        const d = defaultData();
+        const s = raw && typeof raw === "object" ? raw : {};
+        d.totalDraws = clampI(s.totalDraws, 0, 999999, 0);
+        d.totalMoney = num(s.totalMoney);
+        d.createdAt = typeof s.createdAt === "string" ? s.createdAt : d.createdAt;
+        d.updatedAt = typeof s.updatedAt === "string" ? s.updatedAt : d.updatedAt;
+        d.students = {};
+        if (s.students && typeof s.students === "object") {
+          Object.entries(s.students).forEach(([k, v]) => {
+            const key = normName(k);
+            if (!key || !v || typeof v !== "object") return;
+            d.students[key] = {
+              key,
+              name: String(v.name || k).trim() || k,
+              opened: clampI(v.opened, 0, 999, 0),
+              totalMoney: num(v.totalMoney),
+              wins: Array.isArray(v.wins) ? v.wins.map((w) => ({
+                rewardId: String(w.rewardId || ""),
+                rewardName: String(w.rewardName || "Phần thưởng"),
+                rewardValue: String(w.rewardValue || ""),
+                amount: num(w.amount),
+                at: String(w.at || ""),
+                source: w.source === "preset" ? "preset" : "fair"
+              })) : [],
+              createdAt: String(v.createdAt || d.createdAt),
+              updatedAt: String(v.updatedAt || d.updatedAt),
+              lastAt: String(v.lastAt || "")
+            };
+          });
+        }
+        recalcData(d);
+        return d;
+      }
+
+      function loadJson(key, fallbackFactory, sanitizer) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallbackFactory();
+          const parsed = JSON.parse(raw);
+          return sanitizer ? sanitizer(parsed) : parsed;
+        } catch (_) {
+          return fallbackFactory();
+        }
+      }
+      function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (_) { return false; } }
+
+      function recalcData(dataObj) {
+        const rows = Object.values(dataObj.students || {});
+        dataObj.totalDraws = rows.reduce((s, r) => s + clampI(r.opened, 0, 999999, 0), 0);
+        dataObj.totalMoney = rows.reduce((s, r) => s + num(r.totalMoney), 0);
+        dataObj.updatedAt = new Date().toISOString();
+      }
+
+      function getRoleFromUrl() {
+        const role = new URLSearchParams(window.location.search).get("role");
+        return role === "teacher" ? "teacher" : "student";
+      }
+
+      function syncUrlWithView(replace = false) {
+        const url = new URL(window.location.href);
+        if (state.ui.view === "admin") url.searchParams.set("role", "teacher");
+        else url.searchParams.delete("role");
+        const next = `${url.pathname}${url.search}${url.hash}`;
+        if (replace) window.history.replaceState(null, "", next);
+        else window.history.pushState(null, "", next);
+      }
+
+      function setModeView(view, options = {}) {
+        state.ui.view = view === "admin" ? "admin" : "student";
+        if (options.syncUrl !== false) syncUrlWithView(!!options.replaceUrl);
+        renderMode();
+        if (options.scrollTo === "student") document.getElementById("studentPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+        if (options.scrollTo === "admin") document.getElementById("adminPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+      }
+
+      const state = {
+        cfg: loadJson(LS.cfg, defaultCfg, mergeCfg),
+        data: loadJson(LS.data, defaultData, sanitizeData),
+        ui: {
+          view: "student",
+          adminUnlocked: false,
+          curKey: "",
+          curName: "",
+          fanFullscreenOpen: false,
+          openedEnv: new Set(),
+          drawLock: false,
+          modalCloseCb: null
+        },
+        audio: { el: null, useMp3: true, ctx: null, t: null, started: true, running: false }
+      };
+
+      const el = {};
+      const IDS = [
+        "app",
+        "btnStudentMode","btnAdminMode","modeBadge","cfgReadyBadge","studentName","btnStartStudent","studentStatus",
+        "curStudentName","curRemaining","curTotalReward","fanWrap","fanHint","studentHistory","btnOpenFanFullscreen",
+        "fanFullscreen","fanFullscreenSub","fanFullscreenWrap","fanFullscreenHint","btnFanFullscreenRefresh","btnCloseFanFullscreen",
+        "adminBadge","adminLocked","btnOpenAdminFromPanel","adminContent",
+        "cfgStudents","cfgTurns","cfgAdminPass","envelopeCountNow","cfgEnvelopeManual","cfgRoster",
+        "rewardRows","btnAddReward","cfgSpecialEnabled","specialBox","cfgSpecialName","cfgSpecialValue","cfgSpecialProb",
+        "probBadge","probBar","presetBox","presetSelect","btnPresetAdd","presetCount","presetList","btnPresetClear",
+        "cfgMusic","cfgFireworks","btnSaveConfig","btnResetAll","btnExportCsvTop","btnExportCsvTable",
+        "classStats","playedBadge","playedList","unplayedBadge","unplayedList","unplayedNote","classTable",
+        "modal","modalTitle","modalBody","modalOk","modalCloseX","passModal","passInput","passError","passCloseX","passCancel","passOk",
+        "fx","toasts"
+      ];
+      IDS.forEach((id) => el[id] = $(id));
+
+      state.ui.view = getRoleFromUrl() === "teacher" ? "admin" : "student";
+      // Theo yêu cầu: mặc định luôn có nhạc nền khi mở web (có thể vẫn bị browser chặn autoplay có tiếng).
+      state.cfg.fx.music = true;
+
+      // Keep localStorage sane on every boot.
+      saveJson(LS.cfg, state.cfg);
+      saveJson(LS.data, state.data);
+      function envelopeCount() {
+        return state.cfg.envelopeMode === "manual"
+          ? clampI(state.cfg.envelopeManual, 1, 500, 30)
+          : clampI(state.cfg.students * state.cfg.turns, 1, 500, 30);
+      }
+
+      function activeRewards(includeZero = false) {
+        const out = [];
+        (state.cfg.rewards || []).forEach((r) => {
+          const p = num(r.p);
+          if (includeZero || p > 0) out.push({ id: r.id, name: (r.name || "Phần thưởng").trim() || "Phần thưởng", value: (r.value || "").trim(), p });
+        });
+        if (state.cfg.special.enabled) {
+          const sp = state.cfg.special; const p = num(sp.p);
+          if (includeZero || p > 0) out.push({ id: "special_prize", name: (sp.name || "Giải đặc biệt").trim(), value: (sp.value || "").trim(), p });
+        }
+        return out;
+      }
+      function probTotal() {
+        let t = (state.cfg.rewards || []).reduce((s, r) => s + num(r.p), 0);
+        if (state.cfg.special.enabled) t += num(state.cfg.special.p);
+        return Number(t.toFixed(4));
+      }
+      function probOk() { return Math.abs(probTotal() - 100) < 0.0001; }
+      function cfgCheck() {
+        if (state.cfg.students < 1) return { ok: false, msg: "Số học sinh phải >= 1." };
+        if (state.cfg.turns < 1) return { ok: false, msg: "Số lượt mở mỗi học sinh phải >= 1." };
+        if (state.cfg.envelopeMode === "manual" && state.cfg.envelopeManual < 1) return { ok: false, msg: "Số bao nhập tay phải >= 1." };
+        if (!state.cfg.rewards.length) return { ok: false, msg: "Cần ít nhất 1 phần thưởng." };
+        if (!probOk()) return { ok: false, msg: `Tổng xác suất hiện tại là ${probTxt(probTotal())}% (cần đúng 100%).` };
+        if (!activeRewards(false).length) return { ok: false, msg: "Không có phần thưởng nào có xác suất > 0." };
+        return { ok: true, msg: "" };
+      }
+
+      function ensureStudentRecord(rawName) {
+        const name = String(rawName || "").trim().replace(/\s+/g, " ");
+        const key = normName(name);
+        if (!key) return null;
+        let r = state.data.students[key];
+        if (!r) {
+          const now = new Date().toISOString();
+          r = { key, name, opened: 0, totalMoney: 0, wins: [], createdAt: now, updatedAt: now, lastAt: "" };
+          state.data.students[key] = r;
+          recalcData(state.data);
+          saveJson(LS.data, state.data);
+        } else {
+          r.name = name; // cập nhật tên hiển thị mới nhất
+        }
+        return r;
+      }
+
+      function curRecord() { return state.ui.curKey ? state.data.students[state.ui.curKey] || null : null; }
+
+      function rewardById(id) { return activeRewards(true).find((r) => r.id === id) || null; }
+
+      function classStats() {
+        const roster = parseRoster(state.cfg.rosterText);
+        const rows = Object.values(state.data.students || {}).sort((a,b)=>a.name.localeCompare(b.name,"vi",{sensitivity:"base"}));
+        const played = rows.filter((r) => r.opened > 0);
+        const playedKeys = new Set(played.map((r) => r.key));
+        const unplayedNames = roster.length ? roster.filter((n) => !playedKeys.has(normName(n))) : [];
+        return {
+          rows,
+          played,
+          playedNames: played.map((r)=>r.name),
+          rosterNames: roster,
+          unplayedNames,
+          unplayedCount: roster.length ? unplayedNames.length : Math.max(0, state.cfg.students - played.length),
+          totalMoney: played.reduce((s, r) => s + num(r.totalMoney), 0),
+          rosterBased: roster.length > 0
+        };
+      }
+
+      function renderAll() {
+        renderMode();
+        renderAdminLock();
+        renderCfgForm();
+        renderRewards();
+        renderPreset();
+        renderStudentStatus();
+        renderCurrentStudent();
+        renderFan();
+        renderStudentHistory();
+        renderClassPanel();
+        maybeMusic();
+      }
+
+      function renderMode() {
+        el.modeBadge.textContent = `Đang xem: ${state.ui.view === "admin" ? "Giáo viên" : "Học sinh"}`;
+        if (el.app) {
+          el.app.classList.toggle("role-teacher", state.ui.view === "admin");
+          el.app.classList.toggle("role-student", state.ui.view !== "admin");
+        }
+        el.btnStudentMode.classList.toggle("active", state.ui.view !== "admin");
+        el.btnAdminMode.classList.toggle("active", state.ui.view === "admin");
+        if (state.ui.view !== "student" && state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+      }
+
+      function canOpenFanFullscreen() {
+        const r = curRecord();
+        return state.ui.view === "student" && cfgCheck().ok && !!r && (r.opened < state.cfg.turns);
+      }
+
+      function openFanFullscreen() {
+        if (!canOpenFanFullscreen()) {
+          showToast("Chưa sẵn sàng để mở màn hình chọn lớn.", "warn");
+          return;
+        }
+        state.ui.fanFullscreenOpen = true;
+        el.fanFullscreen.classList.remove("hidden");
+        document.body.classList.add("fan-overlay-open");
+        renderFan();
+      }
+
+      function closeFanFullscreen(restoreFocus = true) {
+        state.ui.fanFullscreenOpen = false;
+        el.fanFullscreen.classList.add("hidden");
+        document.body.classList.remove("fan-overlay-open");
+        if (restoreFocus) laterFocus(el.btnOpenFanFullscreen);
+      }
+
+      function renderAdminLock() {
+        const unlocked = !!state.ui.adminUnlocked;
+        el.adminLocked.classList.toggle("hidden", unlocked);
+        el.adminContent.classList.toggle("hidden", !unlocked);
+        el.adminBadge.textContent = unlocked ? "Đã mở" : "Đang khóa";
+        el.adminBadge.className = `badge ${unlocked ? "ok" : "warn"}`;
+      }
+
+      function renderCfgForm() {
+        setVal(el.cfgStudents, state.cfg.students);
+        setVal(el.cfgTurns, state.cfg.turns);
+        setVal(el.cfgAdminPass, state.cfg.adminPass === ADMIN_DEFAULT_PASS ? "" : state.cfg.adminPass);
+        setVal(el.cfgEnvelopeManual, state.cfg.envelopeManual);
+        setVal(el.cfgRoster, state.cfg.rosterText);
+        $$('input[name="envelopeMode"]').forEach((r)=>r.checked = r.value === state.cfg.envelopeMode);
+        $$('input[name="rewardMode"]').forEach((r)=>r.checked = r.value === state.cfg.rewardMode);
+        el.envelopeCountNow.textContent = `${envelopeCount()} bao`;
+        el.cfgEnvelopeManual.disabled = state.cfg.envelopeMode !== "manual";
+
+        el.cfgSpecialEnabled.checked = !!state.cfg.special.enabled;
+        el.specialBox.classList.toggle("disabled", !state.cfg.special.enabled);
+        el.cfgSpecialName.disabled = !state.cfg.special.enabled;
+        el.cfgSpecialValue.disabled = !state.cfg.special.enabled;
+        el.cfgSpecialProb.disabled = !state.cfg.special.enabled;
+        setVal(el.cfgSpecialName, state.cfg.special.name);
+        setVal(el.cfgSpecialValue, state.cfg.special.value);
+        setVal(el.cfgSpecialProb, state.cfg.special.p);
+        el.cfgMusic.checked = !!state.cfg.fx.music;
+        el.cfgFireworks.checked = !!state.cfg.fx.fireworks;
+
+        const ok = cfgCheck().ok;
+        el.cfgReadyBadge.textContent = ok ? "Sẵn sàng chơi" : "Cấu hình chưa sẵn sàng";
+        el.cfgReadyBadge.className = `badge ${ok ? "ok" : "warn"}`;
+        el.btnSaveConfig.disabled = !ok;
+      }
+
+      function renderRewards() {
+        if (!state.cfg.rewards.length) state.cfg.rewards = [{ id: uid("rw"), name: "Phần thưởng", value: "", p: 100 }];
+        el.rewardRows.innerHTML = state.cfg.rewards.map((r, i) => `
+          <div class="rewardRow" data-id="${esc(r.id)}">
+            <input data-k="name" type="text" value="${esc(r.name||"")}" placeholder="Tên phần thưởng ${i+1}">
+            <input data-k="value" type="text" value="${esc(r.value||"")}" placeholder="Giá trị / mô tả">
+            <input data-k="p" type="number" min="0" step="0.1" value="${esc(String(num(r.p)))}" placeholder="%">
+            <button class="btn danger" data-act="delReward">Xóa</button>
+          </div>
+        `).join("");
+
+        renderRewardProbabilityUi();
+      }
+
+      function renderRewardProbabilityUi() {
+        const t = probTotal(), ok = probOk();
+        el.probBadge.textContent = `${probTxt(t)}% / 100%`;
+        el.probBadge.className = `badge ${ok ? "ok" : (t > 100 ? "danger" : "warn")}`;
+        el.probBar.style.width = `${Math.max(0, Math.min(100, t))}%`;
+        el.probBar.classList.toggle("ok", ok);
+      }
+
+      function renderPreset() {
+        el.presetBox.classList.toggle("hidden", state.cfg.rewardMode !== "preset");
+        const opts = activeRewards(true);
+        const ids = new Set(opts.map((r)=>r.id));
+        state.cfg.presetQueue = state.cfg.presetQueue.filter((id)=>ids.has(id));
+
+        el.presetSelect.innerHTML = opts.length
+          ? opts.map((r)=>`<option value="${esc(r.id)}">${esc(r.name)}${r.value ? ` - ${esc(r.value)}` : ""}</option>`).join("")
+          : `<option value="">Chưa có phần thưởng</option>`;
+
+        el.presetCount.textContent = `Hàng chờ: ${state.cfg.presetQueue.length}`;
+        el.presetList.innerHTML = state.cfg.presetQueue.length
+          ? state.cfg.presetQueue.map((id, i) => {
+              const r = rewardById(id);
+              if (!r) return "";
+              return `<span class="chip">${i+1}. ${esc(r.name)} <button data-act="rmPreset" data-i="${i}" title="Xóa">✕</button></span>`;
+            }).join("")
+          : `<div class="empty" style="width:100%">Hàng chờ kết quả đang trống</div>`;
+      }
+
+      function renderStudentStatus() {
+        const name = String(el.studentName.value || "").trim();
+        const chips = [];
+        if (!name) chips.push({ t: "Nhập tên để bắt đầu", c: "" });
+        else {
+          const r = state.data.students[normName(name)];
+          if (!r) chips.push({ t: "Chưa chơi - còn đủ lượt", c: "ok" });
+          else {
+            chips.push({ t: `Đã mở ${r.opened}/${state.cfg.turns} lượt`, c: r.opened >= state.cfg.turns ? "danger" : "warn" });
+            const rem = Math.max(0, state.cfg.turns - r.opened);
+            chips.push({ t: rem > 0 ? `Còn ${rem} lượt` : "Đã hết lượt", c: rem > 0 ? "ok" : "danger" });
+          }
+        }
+        el.studentStatus.innerHTML = chips.map((x)=>`<span class="badge ${x.c}">${esc(x.t)}</span>`).join("");
+      }
+
+      function renderCurrentStudent() {
+        const r = curRecord(); const rem = r ? Math.max(0, state.cfg.turns - r.opened) : 0;
+        el.curStudentName.textContent = state.ui.curName || "Chưa chọn";
+        el.curRemaining.textContent = String(rem);
+        el.curTotalReward.textContent = r ? fmtMoney(r.totalMoney) : "0đ";
+      }
+
+      function renderStudentHistory() {
+        const r = curRecord();
+        if (!r || !r.wins.length) { el.studentHistory.innerHTML = `<div class="empty">Chưa có lịch sử thưởng</div>`; return; }
+        el.studentHistory.innerHTML = [...r.wins].reverse().map((w) => `
+          <div class="item">
+            <div><div class="t">${esc(w.rewardName)}</div><div class="s">${esc(fmtTime(w.at))}</div></div>
+            <div class="v">${esc(w.rewardValue || fmtMoney(w.amount))}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderFan() {
+        const ok = cfgCheck().ok;
+        const r = curRecord();
+        if (!ok) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Giáo viên cần lưu cấu hình hợp lệ (tổng xác suất = 100%)"; return; }
+        if (!r) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Nhập tên học sinh để bắt đầu"; return; }
+        const rem = Math.max(0, state.cfg.turns - r.opened);
+        if (rem <= 0) { el.fanWrap.innerHTML = ""; el.fanHint.textContent = "Em đã hết lượt lì xì 🎉"; return; }
+
+        const n = clampI(envelopeCount(), 6, 120, 24);
+        const a1 = -Math.min(68, 24 + n * .82), a2 = Math.min(68, 24 + n * .82);
+        const spread = Math.min(230, 82 + n * 2.6);
+        const html = [];
+        const mid = (n - 1) / 2;
+        for (let i = 0; i < n; i++) {
+          const t = n === 1 ? .5 : i / (n - 1);
+          const ang = a1 + (a2 - a1) * t;
+          const x = (t - .5) * spread * 1.85;
+          const y = Math.abs(t - .5) * 54 + 10;
+          const delay = Math.min(420, Math.round(Math.abs(i - mid) * 16));
+          const tr = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
+          const used = state.ui.openedEnv.has(i);
+          html.push(`<button class="env ${used ? "used" : ""}" data-i="${i}" style="--t:${tr};--d:${delay}ms;transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>Tết</span></button>`);
+        }
+        el.fanWrap.innerHTML = html.join("");
+        el.fanHint.textContent = `Chọn 1 bao lì xì để mở (còn ${rem} lượt)`;
+      }
+
+      function renderClassPanel() {
+        const st = classStats();
+        el.classStats.innerHTML = [
+          ["Sĩ số cấu hình", state.cfg.students],
+          ["Đã chơi", `${st.played.length} em`],
+          ["Chưa chơi", `${st.unplayedCount} em`],
+          ["Tổng phát thưởng", fmtMoney(st.totalMoney)]
+        ].map(([k,v])=>`<div class="statCard"><span>${esc(String(k))}</span><b>${esc(String(v))}</b></div>`).join("");
+
+        el.playedBadge.textContent = `${st.played.length} em`;
+        el.playedList.innerHTML = st.playedNames.length
+          ? st.playedNames.map((n)=>`<span class="chip">✅ ${esc(n)}</span>`).join("")
+          : `<div class="empty" style="width:100%">Chưa có học sinh nào chơi</div>`;
+
+        el.unplayedBadge.textContent = `${st.unplayedCount} em`;
+        el.unplayedList.innerHTML = st.unplayedNames.length
+          ? st.unplayedNames.map((n)=>`<span class="chip">⏳ ${esc(n)}</span>`).join("")
+          : `<div class="empty" style="width:100%">${st.rosterBased ? "Không còn học sinh nào chưa chơi" : "Chưa có danh sách lớp để hiển thị tên cụ thể"}</div>`;
+        el.unplayedNote.textContent = st.rosterBased
+          ? "Danh sách chưa chơi được tính theo danh sách lớp đã nhập."
+          : `Hiện còn ${st.unplayedCount} em theo sĩ số cấu hình. Hãy nhập danh sách lớp để xem tên cụ thể.`;
+
+        el.classTable.innerHTML = st.rows.length ? st.rows.map((r) => `
+          <tr>
+            <td><b>${esc(r.name)}</b><br><span class="note">${r.lastAt ? `Lần cuối: ${esc(fmtTime(r.lastAt))}` : "Chưa mở"}</span></td>
+            <td>${r.opened}/${state.cfg.turns}</td>
+            <td><b>${fmtMoney(r.totalMoney)}</b><br><span class="note">${r.wins.length} phần thưởng</span></td>
+            <td><button class="btn danger sm" data-act="resetStudent" data-key="${esc(r.key)}">Reset</button></td>
+          </tr>
+        `).join("") : `<tr><td colspan="4"><div class="empty">Chưa có dữ liệu kết quả lớp</div></td></tr>`;
+      }
+      function bindEvents() {
+        // Chuyển chế độ hiển thị
+        el.btnStudentMode.addEventListener("click", () => setModeView("student", { syncUrl: true, scrollTo: "student" }));
+        el.btnAdminMode.addEventListener("click", openAdminMode);
+        el.btnOpenAdminFromPanel.addEventListener("click", openAdminMode);
+        window.addEventListener("popstate", () => {
+          setModeView(getRoleFromUrl() === "teacher" ? "admin" : "student", { syncUrl: false });
+        });
+
+        // Học sinh
+        el.studentName.addEventListener("input", renderStudentStatus);
+        el.studentName.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); startStudent(); } });
+        el.btnStartStudent.addEventListener("click", startStudent);
+        el.btnOpenFanFullscreen.addEventListener("click", openFanFullscreen);
+        el.fanWrap.addEventListener("click", (e) => {
+          const b = e.target.closest(".env"); if (!b) return;
+          const idx = Number(b.dataset.i); if (!Number.isFinite(idx)) return;
+          openEnvelope(b, idx);
+        });
+        el.fanFullscreenWrap.addEventListener("click", (e) => {
+          const b = e.target.closest(".env"); if (!b) return;
+          const idx = Number(b.dataset.i); if (!Number.isFinite(idx)) return;
+          openEnvelope(b, idx);
+        });
+        el.btnCloseFanFullscreen.addEventListener("click", () => closeFanFullscreen());
+        el.btnFanFullscreenRefresh.addEventListener("click", () => {
+          if (!canOpenFanFullscreen()) return;
+          renderFan();
+          showToast("Đã xòe lại bao lì xì trên màn hình lớn.", "ok");
+        });
+        el.fanFullscreen.addEventListener("click", (e) => {
+          if (e.target.closest(".env")) return;
+          closeFanFullscreen(false);
+        });
+
+        // Admin inputs (cập nhật state ngay để nhìn thấy thay đổi tức thì)
+        el.cfgStudents.addEventListener("input", () => { state.cfg.students = clampI(el.cfgStudents.value, 1, 9999, state.cfg.students); renderAll(); });
+        el.cfgTurns.addEventListener("input", () => { state.cfg.turns = clampI(el.cfgTurns.value, 1, 20, state.cfg.turns); renderAll(); });
+        el.cfgAdminPass.addEventListener("input", () => { const v = el.cfgAdminPass.value.trim(); state.cfg.adminPass = v || ADMIN_DEFAULT_PASS; });
+        $$('input[name="envelopeMode"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { state.cfg.envelopeMode = r.value; renderAll(); } }));
+        el.cfgEnvelopeManual.addEventListener("input", () => { state.cfg.envelopeManual = clampI(el.cfgEnvelopeManual.value, 1, 500, state.cfg.envelopeManual); renderAll(); });
+        el.cfgRoster.addEventListener("input", () => { state.cfg.rosterText = el.cfgRoster.value; renderClassPanel(); });
+
+        el.btnAddReward.addEventListener("click", () => { state.cfg.rewards.push({ id: uid("rw"), name: "Phần thưởng mới", value: "", p: 0 }); renderAll(); });
+        el.rewardRows.addEventListener("input", (e) => {
+          const row = e.target.closest(".rewardRow"); if (!row) return;
+          const r = state.cfg.rewards.find((x) => x.id === row.dataset.id); if (!r) return;
+          const k = e.target.dataset.k;
+          if (k === "name") r.name = e.target.value;
+          if (k === "value") r.value = e.target.value;
+          if (k === "p") r.p = clampN(e.target.value, 0, 100, r.p);
+          // Không render lại toàn bộ reward rows khi đang gõ, tránh mất focus/caret.
+          if (k === "name" || k === "value") {
+            renderPreset();
+          } else if (k === "p") {
+            renderRewardProbabilityUi();
+            renderCfgForm();
+          }
+        });
+        el.rewardRows.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act='delReward']"); if (!btn) return;
+          const row = e.target.closest(".rewardRow"); if (!row) return;
+          if (state.cfg.rewards.length <= 1) { showToast("Cần ít nhất 1 phần thưởng thường.", "warn"); return; }
+          state.cfg.rewards = state.cfg.rewards.filter((x) => x.id !== row.dataset.id);
+          state.cfg.presetQueue = state.cfg.presetQueue.filter((id) => id !== row.dataset.id);
+          renderAll();
+        });
+
+        el.cfgSpecialEnabled.addEventListener("change", () => { state.cfg.special.enabled = el.cfgSpecialEnabled.checked; renderAll(); });
+        el.cfgSpecialName.addEventListener("input", () => { state.cfg.special.name = el.cfgSpecialName.value; renderRewards(); renderPreset(); renderCfgForm(); });
+        el.cfgSpecialValue.addEventListener("input", () => { state.cfg.special.value = el.cfgSpecialValue.value; renderRewards(); renderPreset(); });
+        el.cfgSpecialProb.addEventListener("input", () => { state.cfg.special.p = clampN(el.cfgSpecialProb.value, 0, 100, state.cfg.special.p); renderRewards(); renderCfgForm(); });
+
+        $$('input[name="rewardMode"]').forEach((r) => r.addEventListener("change", () => { if (r.checked) { state.cfg.rewardMode = r.value; renderPreset(); } }));
+        el.btnPresetAdd.addEventListener("click", () => {
+          const id = el.presetSelect.value;
+          if (!id) { showToast("Chưa có phần thưởng để thêm.", "warn"); return; }
+          state.cfg.presetQueue.push(id); renderPreset();
+        });
+        el.btnPresetClear.addEventListener("click", () => {
+          if (!confirm("Xóa toàn bộ hàng chờ kết quả định sẵn?")) return;
+          state.cfg.presetQueue = []; renderPreset();
+        });
+        el.presetList.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act='rmPreset']"); if (!btn) return;
+          const i = clampI(btn.dataset.i, 0, 99999, -1); if (i < 0) return;
+          state.cfg.presetQueue.splice(i, 1); renderPreset();
+        });
+
+        el.cfgMusic.addEventListener("change", () => { state.cfg.fx.music = el.cfgMusic.checked; maybeMusic(); });
+        el.cfgFireworks.addEventListener("change", () => { state.cfg.fx.fireworks = el.cfgFireworks.checked; });
+
+        el.btnSaveConfig.addEventListener("click", saveConfigAction);
+        el.btnResetAll.addEventListener("click", resetAllAction);
+        el.btnExportCsvTop.addEventListener("click", exportCsvAction);
+        el.btnExportCsvTable.addEventListener("click", exportCsvAction);
+
+        el.classTable.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act='resetStudent']"); if (!btn) return;
+          const key = btn.dataset.key; const r = state.data.students[key]; if (!r) return;
+          if (!confirm(`Reset kết quả học sinh "${r.name}"?`)) return;
+          delete state.data.students[key];
+          recalcData(state.data); saveJson(LS.data, state.data);
+          if (state.ui.curKey === key) { state.ui.curKey = ""; state.ui.curName = ""; state.ui.openedEnv = new Set(); }
+          renderAll(); showToast(`Đã reset: ${r.name}`, "ok");
+        });
+
+        // Modal thông báo
+        el.modalOk.addEventListener("click", closeModal);
+        el.modalCloseX.addEventListener("click", closeModal);
+        el.modal.addEventListener("click", (e) => { if (e.target === el.modal) closeModal(); });
+
+        // Modal mật khẩu
+        el.passOk.addEventListener("click", confirmAdminPass);
+        el.passCancel.addEventListener("click", closePassModal);
+        el.passCloseX.addEventListener("click", closePassModal);
+        el.passModal.addEventListener("click", (e) => { if (e.target === el.passModal) closePassModal(); });
+        el.passInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirmAdminPass(); } });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          if (!el.passModal.classList.contains("hidden")) closePassModal();
+          else if (!el.modal.classList.contains("hidden")) closeModal();
+          else if (state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+        });
+      }
+
+      function openAdminMode() {
+        setModeView("admin", { syncUrl: true });
+        el.passError.classList.add("hidden");
+        el.passInput.value = "";
+        el.passModal.classList.remove("hidden");
+        laterFocus(el.passInput);
+        if ((state.cfg.adminPass || ADMIN_DEFAULT_PASS) === ADMIN_DEFAULT_PASS) showToast("Mật khẩu mặc định: 1234", "warn");
+      }
+      function confirmAdminPass() {
+        const expected = (state.cfg.adminPass || ADMIN_DEFAULT_PASS).trim() || ADMIN_DEFAULT_PASS;
+        const got = (el.passInput.value || "").trim();
+        if (got !== expected) { el.passError.classList.remove("hidden"); laterFocus(el.passInput); el.passInput.select(); return; }
+        state.ui.adminUnlocked = true;
+        setModeView("admin", { syncUrl: true });
+        closePassModal();
+        renderAll();
+        document.getElementById("adminPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+        showToast("Đã mở Chế độ Giáo viên", "ok");
+      }
+      function closePassModal() { el.passModal.classList.add("hidden"); }
+
+      function startStudent() {
+        const name = String(el.studentName.value || "").trim().replace(/\s+/g, " ");
+        if (!name) { showToast("Vui lòng nhập tên học sinh.", "warn"); laterFocus(el.studentName); return; }
+        const check = cfgCheck();
+        if (!check.ok) { showModal("Cấu hình chưa sẵn sàng", `<div class="badge warn">Giáo viên cần cấu hình hợp lệ trước khi chơi</div><div>${esc(check.msg)}</div>`); return; }
+
+        const r = ensureStudentRecord(name);
+        if (!r) return;
+        if (state.ui.curKey !== r.key) state.ui.openedEnv = new Set();
+        state.ui.curKey = r.key; state.ui.curName = r.name;
+        state.audio.started = true;
+        maybeMusic();
+        renderAll();
+
+        if (r.opened >= state.cfg.turns) { showOutOfTurns(); return; }
+        openFanFullscreen();
+        showToast(`Xin chúc mừng ${r.name}!`, "ok");
+      }
+
+      function openEnvelope(btn, idx) {
+        if (state.ui.drawLock) return;
+        const r = curRecord();
+        if (!r) { showToast("Nhập tên học sinh trước.", "warn"); return; }
+        if (r.opened >= state.cfg.turns) { showOutOfTurns(); renderAll(); return; }
+        if (state.ui.openedEnv.has(idx)) return;
+        const check = cfgCheck();
+        if (!check.ok) { showToast("Cấu hình chưa hợp lệ.", "err"); return; }
+
+        state.ui.drawLock = true;
+        state.ui.openedEnv.add(idx);
+        btn.classList.add("opening");
+        setTimeout(() => {
+          const draw = drawReward();
+          if (!draw) {
+            state.ui.drawLock = false;
+            renderAll();
+            showToast("Không thể rút thưởng. Kiểm tra cấu hình.", "err");
+            return;
+          }
+          applyDraw(draw);
+          state.ui.drawLock = false;
+          renderAll();
+          showReward(draw);
+        }, 380);
+      }
+
+      function drawReward() {
+        const pool = activeRewards(false);
+        if (!pool.length) return null;
+        if (state.cfg.rewardMode === "preset" && state.cfg.presetQueue.length) {
+          const id = state.cfg.presetQueue.shift();
+          const r = rewardById(id);
+          if (r) return { reward: clone(r), source: "preset" };
+        }
+        let total = pool.reduce((s, r) => s + num(r.p), 0);
+        if (total <= 0) return null;
+        let x = Math.random() * total;
+        for (const r of pool) { x -= num(r.p); if (x <= 0) return { reward: clone(r), source: "fair" }; }
+        return { reward: clone(pool[pool.length - 1]), source: "fair" };
+      }
+
+      function applyDraw(draw) {
+        const r = curRecord(); if (!r) return;
+        const now = new Date().toISOString();
+        const amount = moneyNum(draw.reward.value);
+        r.opened += 1;
+        r.totalMoney += amount;
+        r.wins.push({
+          rewardId: draw.reward.id, rewardName: draw.reward.name, rewardValue: draw.reward.value,
+          amount, at: now, source: draw.source
+        });
+        r.lastAt = now; r.updatedAt = now; r.name = state.ui.curName || r.name;
+        recalcData(state.data);
+        saveJson(LS.data, state.data);
+        saveJson(LS.cfg, state.cfg); // lưu hàng chờ preset đã bị trừ
+        if (state.cfg.fx.fireworks) firework(draw.reward.id === "special_prize" ? 2 : 1);
+      }
+
+      function showReward(draw) {
+        const r = curRecord(); const rem = r ? Math.max(0, state.cfg.turns - r.opened) : 0;
+        const sp = draw.reward.id === "special_prize";
+        const src = draw.source === "preset" ? "Kết quả theo cấu hình giáo viên" : "Random công bằng";
+        showModal(
+          sp ? "🌟 Chúc mừng giải đặc biệt!" : "🎉 Em nhận được lì xì",
+          `<div class="rewardPopup">
+             <div class="rewardIcon">${sp ? "🌟" : "🧧"}</div>
+             <div class="ttl">${esc(draw.reward.name)}</div>
+             <div class="val">${esc(draw.reward.value || "(Không có mô tả)")}</div>
+             <div class="badge ${rem > 0 ? "warn" : "ok"}">${rem > 0 ? `Còn ${rem} lượt mở` : "Em đã hết lượt lì xì 🎉"}</div>
+           </div>`,
+          { okText: rem > 0 ? "Mở tiếp" : "Hoàn thành", onClose: rem > 0 ? null : () => setTimeout(showOutOfTurns, 60) }
+        );
+      }
+
+      function showOutOfTurns() {
+        if (state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+        showModal("Thông báo", `<div style="text-align:center;font-weight:900;color:#8a130d;font-size:1.08rem">Em đã hết lượt lì xì 🎉</div><div class="note" style="text-align:center">Mời bạn tiếp theo nhập tên để chơi.</div>`);
+      }
+
+      function saveConfigAction() {
+        const check = cfgCheck();
+        if (!check.ok) { showModal("Không thể lưu cấu hình", `<div class="badge danger">Cấu hình chưa hợp lệ</div><div>${esc(check.msg)}</div>`); return; }
+        state.cfg.students = clampI(state.cfg.students, 1, 9999, 45);
+        state.cfg.turns = clampI(state.cfg.turns, 1, 20, 1);
+        state.cfg.envelopeManual = clampI(state.cfg.envelopeManual, 1, 500, 45);
+        state.cfg.adminPass = (state.cfg.adminPass || ADMIN_DEFAULT_PASS).trim() || ADMIN_DEFAULT_PASS;
+        state.cfg.savedAt = new Date().toISOString();
+        if (!saveJson(LS.cfg, state.cfg)) { showToast("Không lưu được cấu hình vào trình duyệt.", "err"); return; }
+        renderAll();
+        showToast("Đã lưu cấu hình.", "ok");
+      }
+
+      function resetAllAction() {
+        if (!confirm("Reset toàn bộ trò chơi?\n- Xóa kết quả lớp\n- Xóa lượt chơi từng học sinh\n- Giữ lại cấu hình hiện tại")) return;
+        state.data = defaultData();
+        state.ui.curKey = ""; state.ui.curName = ""; state.ui.openedEnv = new Set();
+        saveJson(LS.data, state.data);
+        renderAll();
+        showToast("Đã reset toàn bộ trò chơi.", "ok");
+      }
+
+      function exportCsvAction() {
+        const st = classStats();
+        const rows = [["Ten","So luot da mo","So luot toi da","Tong thuong (so)","Tong thuong hien thi","Chi tiet phan thuong","Lan choi cuoi"]];
+        st.rows.forEach((r) => {
+          const detail = (r.wins || []).map((w) => `${w.rewardName} (${w.rewardValue})`).join(" | ");
+          rows.push([r.name, r.opened, state.cfg.turns, r.totalMoney, fmtMoney(r.totalMoney), detail, r.lastAt ? fmtTime(r.lastAt) : ""]);
+        });
+        rows.push([]);
+        rows.push(["Tong phat thuong","","",st.totalMoney,fmtMoney(st.totalMoney),"",""]);
+        rows.push(["Tong da choi",st.played.length,"","","","",""]);
+        rows.push(["Tong chua choi",st.unplayedCount,"","","","",""]);
+        const blob = new Blob(["\uFEFF" + rows.map(csvLine).join("\r\n")], { type:"text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        const t = new Date();
+        a.href = URL.createObjectURL(blob);
+        a.download = `xoe-li-xi-ket-qua_${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}_${pad2(t.getHours())}-${pad2(t.getMinutes())}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast("Đã xuất CSV kết quả lớp.", "ok");
+      }
+      function buildFanHtml(isFullscreen) {
+        const n = clampI(envelopeCount(), 6, 120, 24);
+        const angleMax = isFullscreen ? 76 : 68;
+        const a1 = -Math.min(angleMax, (isFullscreen ? 30 : 24) + n * (isFullscreen ? .76 : .82));
+        const a2 = Math.min(angleMax, (isFullscreen ? 30 : 24) + n * (isFullscreen ? .76 : .82));
+        const spread = isFullscreen ? Math.min(520, 180 + n * 4.9) : Math.min(230, 82 + n * 2.6);
+        const xScale = isFullscreen ? 2.45 : 1.85;
+        const yScale = isFullscreen ? 86 : 54;
+        const yBase = isFullscreen ? 22 : 10;
+        const html = [];
+        const mid = (n - 1) / 2;
+        for (let i = 0; i < n; i++) {
+          const t = n === 1 ? .5 : i / (n - 1);
+          const ang = a1 + (a2 - a1) * t;
+          const x = (t - .5) * spread * xScale;
+          const y = Math.abs(t - .5) * yScale + yBase;
+          const delay = Math.min(isFullscreen ? 520 : 420, Math.round(Math.abs(i - mid) * (isFullscreen ? 18 : 16)));
+          const tr = `translate(-50%,-50%) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${ang.toFixed(2)}deg)`;
+          const used = state.ui.openedEnv.has(i);
+          html.push(`<button class="env ${used ? "used" : ""}" data-i="${i}" style="--t:${tr};--d:${delay}ms;transform:${tr};z-index:${100+i}" ${used ? "disabled" : ""}><span>Tết</span></button>`);
+        }
+        return html.join("");
+      }
+
+      function setFanRenderState(wrapEl, hintEl, mode, rem) {
+        if (!wrapEl || !hintEl) return;
+        if (mode === "badcfg") {
+          wrapEl.innerHTML = "";
+          hintEl.textContent = "Giáo viên cần lưu cấu hình hợp lệ (tổng xác suất = 100%)";
+          return;
+        }
+        if (mode === "nostudent") {
+          wrapEl.innerHTML = "";
+          hintEl.textContent = "Nhập tên học sinh để bắt đầu";
+          return;
+        }
+        if (mode === "done") {
+          wrapEl.innerHTML = "";
+          hintEl.textContent = "Em đã hết lượt lì xì 🎉";
+          return;
+        }
+        wrapEl.innerHTML = buildFanHtml(mode === "full");
+        hintEl.textContent = `Chọn 1 bao lì xì để mở (còn ${rem} lượt)`;
+      }
+
+      // Override renderFan cũ: render cả khung nhỏ + overlay fullscreen cho học sinh tự chọn.
+      function renderFan() {
+        const ok = cfgCheck().ok;
+        const r = curRecord();
+        const rem = r ? Math.max(0, state.cfg.turns - r.opened) : 0;
+
+        el.btnOpenFanFullscreen.disabled = !(state.ui.view === "student" && ok && !!r && rem > 0);
+        el.btnFanFullscreenRefresh.disabled = !(state.ui.view === "student" && ok && !!r && rem > 0);
+
+        if (el.fanFullscreenSub) {
+          if (!r) el.fanFullscreenSub.textContent = "Nhập tên học sinh để mở màn hình chọn lớn";
+          else el.fanFullscreenSub.textContent = `${r.name} • Còn ${rem} lượt`;
+        }
+
+        if (!ok) {
+          setFanRenderState(el.fanWrap, el.fanHint, "badcfg");
+          setFanRenderState(el.fanFullscreenWrap, el.fanFullscreenHint, "badcfg");
+          if (state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+          return;
+        }
+        if (!r) {
+          setFanRenderState(el.fanWrap, el.fanHint, "nostudent");
+          setFanRenderState(el.fanFullscreenWrap, el.fanFullscreenHint, "nostudent");
+          if (state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+          return;
+        }
+        if (rem <= 0) {
+          setFanRenderState(el.fanWrap, el.fanHint, "done");
+          setFanRenderState(el.fanFullscreenWrap, el.fanFullscreenHint, "done");
+          if (state.ui.fanFullscreenOpen) closeFanFullscreen(false);
+          return;
+        }
+
+        setFanRenderState(el.fanWrap, el.fanHint, "inline", rem);
+        setFanRenderState(el.fanFullscreenWrap, el.fanFullscreenHint, "full", rem);
+
+        if (state.ui.fanFullscreenOpen) {
+          el.fanFullscreen.classList.remove("hidden");
+          document.body.classList.add("fan-overlay-open");
+        }
+      }
+
+      function showModal(title, html, opt = {}) {
+        el.modalTitle.textContent = title || "Thông báo";
+        el.modalBody.innerHTML = html || "";
+        el.modalOk.textContent = opt.okText || "Đóng";
+        state.ui.modalCloseCb = typeof opt.onClose === "function" ? opt.onClose : null;
+        el.modal.classList.remove("hidden");
+        laterFocus(el.modalOk);
+      }
+      function closeModal() {
+        const cb = state.ui.modalCloseCb;
+        state.ui.modalCloseCb = null;
+        el.modal.classList.add("hidden");
+        if (cb) { try { cb(); } catch (_) {} }
+      }
+
+      function showToast(text, type = "") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        node.textContent = text;
+        el.toasts.appendChild(node);
+        setTimeout(() => { node.style.opacity = "0"; node.style.transform = "translateY(6px)"; }, 2400);
+        setTimeout(() => node.remove(), 2800);
+      }
+
+      function firework(times = 1) {
+        for (let b = 0; b < Math.max(1, times); b++) {
+          setTimeout(() => {
+            const x = 18 + Math.random() * 64;
+            const y = 14 + Math.random() * 44;
+            const colors = ["#ffd166","#ff9f1c","#ff4d6d","#f6b700","#fff1b8","#7ae582","#70d6ff"];
+            const emojis = ["🎉","✨","🧧","🎊"];
+            const sparkCount = 24 + Math.floor(Math.random() * 10);
+            const confettiCount = 12 + Math.floor(Math.random() * 8);
+
+            // Soft flash to make the burst feel more visible.
+            const flash = document.createElement("div");
+            flash.className = "flash";
+            flash.style.setProperty("--x", `${x}%`);
+            flash.style.setProperty("--y", `${y}%`);
+            el.fx.appendChild(flash);
+            setTimeout(() => flash.remove(), 560);
+
+            // Core ring burst
+            const ring = document.createElement("div");
+            ring.className = "ring";
+            ring.style.left = `${x}%`;
+            ring.style.top = `${y}%`;
+            ring.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+            el.fx.appendChild(ring);
+            setTimeout(() => ring.remove(), 800);
+
+            // Sparks
+            for (let i = 0; i < sparkCount; i++) {
+              const a = (Math.PI * 2 * i) / sparkCount + Math.random() * 0.16;
+              const d = 34 + Math.random() * 66;
+              const s = document.createElement("div");
+              s.className = "spark";
+              s.style.left = `${x}%`;
+              s.style.top = `${y}%`;
+              s.style.width = `${6 + Math.random() * 6}px`;
+              s.style.height = s.style.width;
+              s.style.setProperty("--dx", `${Math.cos(a) * d}px`);
+              s.style.setProperty("--dy", `${Math.sin(a) * d}px`);
+              s.style.setProperty("--c", colors[i % colors.length]);
+              el.fx.appendChild(s);
+              setTimeout(() => s.remove(), 980);
+            }
+
+            // Falling confetti
+            for (let i = 0; i < confettiCount; i++) {
+              const c = document.createElement("div");
+              c.className = "confetti";
+              c.style.left = `${x}%`;
+              c.style.top = `${y}%`;
+              c.style.setProperty("--c", colors[(i + 2) % colors.length]);
+              c.style.setProperty("--rot", `${Math.round(Math.random() * 180)}deg`);
+              c.style.setProperty("--dx", `${(-80 + Math.random() * 160).toFixed(1)}px`);
+              c.style.setProperty("--dy", `${(42 + Math.random() * 140).toFixed(1)}px`);
+              el.fx.appendChild(c);
+              setTimeout(() => c.remove(), 1200);
+            }
+
+            // Lucky emoji pop
+            const em = document.createElement("div");
+            em.className = "emojiPop";
+            em.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            em.style.setProperty("--x", `${x}%`);
+            em.style.setProperty("--y", `${Math.max(8, y - 2)}%`);
+            el.fx.appendChild(em);
+            setTimeout(() => em.remove(), 1100);
+          }, b * 130);
+        }
+      }
+
+      // Nhạc nền đơn giản bằng Web Audio (không cần file mp3)
+      function maybeMusic() {
+        if (!state.cfg.fx.music) return stopMusic();
+        if (!state.audio.started) return; // browser yêu cầu có user gesture
+        startMusic();
+      }
+      function startMusic() {
+        if (state.audio.running) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!state.audio.ctx) state.audio.ctx = new Ctx();
+        const ctx = state.audio.ctx;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const melody = [392, 440, 523.25, 440, 392, 329.63, 392, 523.25];
+        let i = 0;
+        const play = () => {
+          if (!state.cfg.fx.music || !state.audio.ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = melody[i % melody.length];
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.03, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+          o.connect(g).connect(ctx.destination); o.start(now); o.stop(now + 0.34);
+          i++;
+        };
+        play();
+        state.audio.t = setInterval(play, 480);
+        state.audio.running = true;
+      }
+      function stopMusic() {
+        if (state.audio.t) { clearInterval(state.audio.t); state.audio.t = null; }
+        state.audio.running = false;
+      }
+
+      // Khởi tạo app
+      // Override audio: ưu tiên file `music.mp3` trong project, fallback về Web Audio nếu cần.
+      function maybeMusic() {
+        if (!state.cfg.fx.music) return stopMusic();
+        if (!state.audio.started) return; // browser yêu cầu có user gesture
+        startMusic();
+      }
+
+      function startMusic() {
+        if (state.audio.running && state.audio.el && !state.audio.el.paused) return;
+
+        if (state.audio.useMp3 !== false) {
+          if (!state.audio.el) {
+            const audio = new Audio("music.mp3");
+            audio.loop = true;
+            audio.preload = "auto";
+            audio.volume = 0.4;
+            audio.addEventListener("ended", () => { audio.currentTime = 0; });
+            audio.addEventListener("error", () => {
+              state.audio.useMp3 = false;
+              state.audio.running = false;
+              startSynthMusic();
+            });
+            state.audio.el = audio;
+          }
+
+          const playPromise = state.audio.el.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(() => {
+              state.audio.running = true;
+              state.audio.useMp3 = true;
+            }).catch((err) => {
+              state.audio.running = false;
+              const blocked = err && (err.name === "NotAllowedError" || err.name === "AbortError");
+              if (blocked) {
+                // Trình duyệt chặn autoplay có tiếng; sẽ retry ở thao tác đầu tiên.
+                return;
+              }
+              state.audio.useMp3 = false;
+              startSynthMusic();
+            });
+          } else {
+            state.audio.running = true;
+            state.audio.useMp3 = true;
+          }
+          return;
+        }
+
+        startSynthMusic();
+      }
+
+      function startSynthMusic() {
+        if (state.audio.running && state.audio.t) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!state.audio.ctx) state.audio.ctx = new Ctx();
+        const ctx = state.audio.ctx;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const melody = [392, 440, 523.25, 440, 392, 329.63, 392, 523.25];
+        let i = 0;
+        const play = () => {
+          if (!state.cfg.fx.music || !state.audio.ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "triangle"; o.frequency.value = melody[i % melody.length];
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(0.03, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+          o.connect(g).connect(ctx.destination); o.start(now); o.stop(now + 0.34);
+          i++;
+        };
+        play();
+        if (state.audio.t) clearInterval(state.audio.t);
+        state.audio.t = setInterval(play, 480);
+        state.audio.running = true;
+      }
+
+      function stopMusic() {
+        if (state.audio.t) { clearInterval(state.audio.t); state.audio.t = null; }
+        if (state.audio.el) {
+          try { state.audio.el.pause(); } catch (_) {}
+        }
+        state.audio.running = false;
+      }
+
+      function armMusicAutoplayRetry() {
+        let tried = false;
+        const unlock = () => {
+          if (tried) return;
+          tried = true;
+          state.audio.started = true;
+          if (state.cfg.fx.music && !state.audio.running) {
+            startMusic();
+          }
+        };
+        ["pointerdown", "touchstart", "keydown"].forEach((evt) => {
+          window.addEventListener(evt, unlock, { once: true, passive: true, capture: true });
+        });
+      }
+
+      bindEvents();
+      armMusicAutoplayRetry();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
